@@ -7,8 +7,8 @@ New Sprite Lab 2 blocks for the AI in Your Program unit: prompt layers, memory, 
 | What | Link |
 |---|---|
 | Playground: drag the blocks and see everything sent to the AI (answers are simulated) | [Open the playground](playground.html) |
-| Block definitions, in the lab's own format | [spritelab2-prompt-blocks.ts](https://github.com/JulianJacksonCODEAI/SL2-levelbuilder-guide/blob/main/docs/prompt-blocks/spritelab2-prompt-blocks.ts) |
-| Runtime sketch for `SpriteLab2Engine.js` (not tested in the lab) | [engine-commands-sketch.js](https://github.com/JulianJacksonCODEAI/SL2-levelbuilder-guide/blob/main/docs/prompt-blocks/engine-commands-sketch.js) |
+| Block definitions, in the lab's own format | [spritelab2-prompt-blocks.ts](spritelab2-prompt-blocks.ts) |
+| Runtime sketch for `SpriteLab2Engine.js` (not tested in the lab) | [engine-commands-sketch.js](engine-commands-sketch.js) |
 | Tested in Level Builder with today's blocks, in two scenes: **Workaround test** and **Project (workaround)** | Ask the curriculum team for the test level |
 
 ## The blocks
