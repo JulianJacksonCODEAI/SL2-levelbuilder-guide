@@ -16,16 +16,16 @@ All eight run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDS
 
 ## The blocks
 
-| Block | Pool block | Used in | Replaces |
-|---|---|---|---|
-| `set persona to [" "]` | `AIDSC2Blocks_setPersona` | Lessons 5–7, project | `join` to build the system prompt |
-| `add context [label] [value]` | `AIDSC2Blocks_addContext` | Lessons 5–7, project | `join` plus extra variables for facts |
-| `set output format to [" "]` | `AIDSC2Blocks_setOutputFormat` | Lesson 6, project | `join` for format text |
-| `add constraint [" "]` | `AIDSC2Blocks_addConstraint` | Lessons 6 and 10, project | `join` for rules |
-| `turn on memory: keep last [6] messages` | `AIDSC2Blocks_turnOnMemory` | Lessons 5 and 10, project hints | a chat-log variable, `join` and re-sending by hand |
-| `[sprite] say AI answer to [" "]` | `AIDSC2Blocks_sayAiAnswer` | Lessons 1–2, project hints | events and variables in Lessons 1–2 |
-| `[sprite] say [ ]` takes a variable | `AIDSC2Blocks_spriteSayValue` | Lesson 4 onward, project | the "use `say … for … seconds`" teaching tip |
-| `[text] contains [" "]` | `AIDSC2Blocks_textContains` | Lesson 7, project guesses | nothing: it adds the rule option next to `ask AI with answer choices` |
+| Block | Used in | Replaces |
+|---|---|---|
+| ![set persona to](../images/blocks/set-persona-light.png#only-light){ .block loading=lazy }![set persona to](../images/blocks/set-persona-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_setPersona</code> | Lessons 5–7, project | `join` to build the system prompt |
+| ![add context](../images/blocks/add-context-light.png#only-light){ .block loading=lazy }![add context](../images/blocks/add-context-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_addContext</code> | Lessons 5–7, project | `join` plus extra variables for facts |
+| ![set output format to](../images/blocks/set-output-format-light.png#only-light){ .block loading=lazy }![set output format to](../images/blocks/set-output-format-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_setOutputFormat</code> | Lesson 6, project | `join` for format text |
+| ![add constraint](../images/blocks/add-constraint-light.png#only-light){ .block loading=lazy }![add constraint](../images/blocks/add-constraint-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_addConstraint</code> | Lessons 6 and 10, project | `join` for rules |
+| ![turn on memory: keep last 6 messages](../images/blocks/turn-on-memory-light.png#only-light){ .block loading=lazy }![turn on memory: keep last 6 messages](../images/blocks/turn-on-memory-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_turnOnMemory</code> | Lessons 5 and 10, project hints | a chat-log variable, `join` and re-sending by hand |
+| ![sprite say AI answer to](../images/blocks/say-ai-answer-light.png#only-light){ .block loading=lazy }![sprite say AI answer to](../images/blocks/say-ai-answer-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_sayAiAnswer</code> | Lessons 1–2, project hints | events and variables in Lessons 1–2 |
+| ![sprite say, with a variable](../images/blocks/sprite-say-value-light.png#only-light){ .block loading=lazy }![sprite say, with a variable](../images/blocks/sprite-say-value-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_spriteSayValue</code> | Lesson 4 onward, project | the "use `say … for … seconds`" teaching tip |
+| ![text contains](../images/blocks/text-contains-light.png#only-light){ .block loading=lazy }![text contains](../images/blocks/text-contains-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_textContains</code> | Lesson 7, project guesses | nothing: it adds the rule option next to `ask AI with answer choices` |
 
 Each block is either used in the unit project or removes a lot of load in Lessons 1–2. Routing uses the existing `ask AI with answer choices`, which always returns one of the choices, and `if … =`.
 
