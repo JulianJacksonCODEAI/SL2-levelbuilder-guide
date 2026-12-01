@@ -19,7 +19,7 @@
 //   4. Memory needs no change to ai/text/askAi.ts: the engine writes the
 //      earlier messages above the new question (engine-commands-sketch.js).
 //
-// Recommended set (2026-11-30): each block is used in the Who Am AI? project
+// Recommended set (2026-11-30): each block is used in the unit project
 // or removes a lot of load early (Lessons 1-2). See PROMPT_LAYER_BLOCKS.
 // PARKED_BLOCKS are kept for the record but not proposed.
 //   5. Add tooltips and block text to localization (localizeBlocks.ts).

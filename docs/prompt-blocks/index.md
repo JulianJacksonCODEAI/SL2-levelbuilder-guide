@@ -9,7 +9,7 @@ New Sprite Lab 2 blocks for the AI in Your Program unit: prompt layers, memory, 
 | Playground: drag the blocks and see everything sent to the AI (answers are simulated) | [Open the playground](playground.html) |
 | Block definitions, in the lab's own format | [spritelab2-prompt-blocks.ts](https://github.com/JulianJacksonCODEAI/SL2-levelbuilder-guide/blob/main/docs/prompt-blocks/spritelab2-prompt-blocks.ts) |
 | Runtime sketch for `SpriteLab2Engine.js` (not tested in the lab) | [engine-commands-sketch.js](https://github.com/JulianJacksonCODEAI/SL2-levelbuilder-guide/blob/main/docs/prompt-blocks/engine-commands-sketch.js) |
-| Tested in Level Builder with today's blocks: scenes **Workaround test** and **Project (workaround)** | [Level 105336 start code](https://levelbuilder-studio.code.org/levels/105336/edit_blocks/start_sources) |
+| Tested in Level Builder with today's blocks, in two scenes: **Workaround test** and **Project (workaround)** | Ask the curriculum team for the test level |
 
 ## The blocks
 
@@ -24,7 +24,7 @@ New Sprite Lab 2 blocks for the AI in Your Program unit: prompt layers, memory, 
 | `[sprite] say [ ]` takes a variable (change to an existing block) | Lesson 4 onward, project | the "use `say … for … seconds`" teaching tip |
 | `[text] contains [" "]` | Lesson 7, project guesses | nothing: it adds the rule option next to `ask AI with answer choices` |
 
-Each block is either used in the Who Am AI? project or removes a lot of load in Lessons 1–2. Routing uses the existing `ask AI with answer choices`, which always returns one of the choices, and `if … =`.
+Each block is either used in the unit project or removes a lot of load in Lessons 1–2. Routing uses the existing `ask AI with answer choices`, which always returns one of the choices, and `if … =`.
 
 Set aside: `add to history` / `include last … messages` (replaced by `turn on memory`), `first sentence of` and `characters … of` (no lesson or project step uses them).
 
@@ -55,7 +55,7 @@ Model: `apps/src/p5lab/spritelab/lab2/blockly/blockDefinitions/setSystemPrompt.t
 
 ## Works today, no new blocks
 
-Tested on 2026-11-30 in level 105336 with the real AI:
+Tested on 2026-11-30 in Level Builder with the real AI:
 
 | Pattern | Built with | Result |
 |---|---|---|
@@ -63,7 +63,7 @@ Tested on 2026-11-30 in level 105336 with the real AI:
 | Memory | A `chat_log` variable added to after each answer, newest first, and sent with each call | "What is my name?" after "My name is Sam" got "Your name is Sam" |
 | One-block ask | `ask AI … for variable aiAnswer` with the variable already picked, plus a locked `when aiAnswer answered → say` stack | The sprite said the answer |
 
-The **Project (workaround)** scene is the Who Am AI? starter rebuilt this way. Students set `persona`, `facts` and `rule` instead of building `my_prompt` with `join`. Memory is part of the system prompt, so hints don't repeat and the AI remembers the player's name. The 10 functions students don't edit are collapsed and locked. The 6 they edit stay open: `check_question`, `give_hint`, `make_a_guess`, `hint_by_rule`, `hint_by_AI` and `guess_by_rule`.
+The **Project (workaround)** scene is the unit project's starter rebuilt this way. Students set `persona`, `facts` and `rule` instead of building `my_prompt` with `join`. Memory is part of the system prompt, so hints don't repeat and the AI remembers the player's name. The 10 functions students don't edit are collapsed and locked. The 6 they edit stay open: `check_question`, `give_hint`, `make_a_guess`, `hint_by_rule`, `hint_by_AI` and `guess_by_rule`.
 
 Seen during the tests: answers sometimes show twice in the bubble, and 1 call in about 10 hit the 15-second limit and stopped the game. Both are described on [AI blocks](../reference/ai-blocks.md).
 
