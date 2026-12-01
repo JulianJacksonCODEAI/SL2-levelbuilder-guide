@@ -362,14 +362,15 @@ function spriteSayValue(sprite, speech) {
 ```
 
 ```js title="Helper code"
-// AIDSC2Blocks: [text] contains [ ]. True if the text has the word or
-// phrase in it. Capital letters don't matter. An empty phrase gives false,
-// so an empty slot can't make every check pass.
+// AIDSC2Blocks: [text] contains [ ]. True if the text has the other text
+// in it, exactly as typed: a plain substring check, like JavaScript's
+// includes(). Capital letters matter ("Book" doesn't contain "book"), and
+// empty text is in every text.
 // The rule option for routing typed text: if userMessage contains "book".
 function textContains(text, part) {
-  var whole = text === undefined || text === null ? '' : String(text).toLowerCase();
-  var piece = part === undefined || part === null ? '' : String(part).toLowerCase();
-  return piece !== '' && whole.indexOf(piece) >= 0;
+  var whole = text === undefined || text === null ? '' : String(text);
+  var piece = part === undefined || part === null ? '' : String(part);
+  return whole.indexOf(piece) >= 0;
 }
 ```
 
@@ -386,7 +387,7 @@ Tested on 2026-12-01 in Level Builder with the real AI. Both test scenes survive
 | `turn on memory` (0) | The same program | The questions went out unchanged: "I do not know your name or your favorite animal." |
 | `say AI answer to` | "Which animal did I name? Answer with one word." after the two questions above | The bubble said "You named the otter." The question carried all 4 earlier messages. |
 | `say [ ]` with a variable | `say [reply]`, and `say [userMessage contains "book"]` | Showed the AI's answer, then `true` or `false`. |
-| `contains` | "I want A BOOK please" with "book", "novel" and an empty slot | `true`, `false`, `false` |
+| `contains` | "I want a book please" with "book", "I want A BOOK please" with "book", and an empty slot | `true`, `false`, `true`: a plain substring check, so capital letters matter |
 | Student toolbox | A level toolbox with all eight added | All eight show (AI, Sprites, Text), and every other category kept its order. |
 
 ## How to build a lab block

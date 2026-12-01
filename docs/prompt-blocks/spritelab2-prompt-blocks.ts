@@ -269,8 +269,8 @@ export const textContains: LabBlock = {
     output: 'Boolean',
     style: BlockStyles.TEXT,
     tooltip:
-      "Gives true if the text has this word or phrase. Capital letters don't " +
-      'matter.',
+      'Gives true if the text has this text in it, exactly as typed. ' +
+      'Capital letters matter.',
   },
   generator: (block, javascript) => {
     const text = javascript.valueToCode(block, 'TEXT', Order.COMMA) || "''";

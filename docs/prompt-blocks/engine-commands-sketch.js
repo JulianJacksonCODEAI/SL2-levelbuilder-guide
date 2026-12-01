@@ -143,8 +143,10 @@ library.commands.sayAiAnswer = (spriteArg, promptText) => {
 
 // --- text check: [text] contains [part] (the rule option for routing) --------
 // Could also ship as interpreted helperCode, like other lab blocks.
+// A plain substring check, like String includes(): capital letters matter,
+// and empty text is in every text.
 library.commands.textContains = (text, part) =>
-  String(text ?? '').toLowerCase().includes(String(part ?? '').toLowerCase());
+  String(text ?? '').includes(String(part ?? ''));
 
 // --- parked (not proposed) ------------------------------------------------------
 // add to history / include last N messages: replaced by turn on memory.

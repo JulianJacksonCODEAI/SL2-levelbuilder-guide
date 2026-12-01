@@ -200,7 +200,7 @@
     { type: 'spritelab2_textContains', message0: '%1 contains %2',
       args0: [{ type: 'input_value', name: 'TEXT', check: 'String' }, { type: 'input_value', name: 'PART', check: 'String' }],
       inputsInline: true, output: 'Boolean', style: 'text_blocks',
-      tooltip: "Gives true if the text has this word or phrase. Capital letters don't matter." },
+      tooltip: 'Gives true if the text has this text in it, exactly as typed. Capital letters matter.' },
   ];
   // CHANGED: the lab's plain say takes typed text only. This version also takes a variable.
   const CHANGED_BLOCKS = [
@@ -679,7 +679,7 @@
       },
       say: (text, secs) => say(text, secs),
       goToScene: name => { $('scene').textContent = S(name); log('Went to scene: ' + S(name) + ' (only the name changes here).'); },
-      textContains: (text, part) => S(text).toLowerCase().includes(S(part).toLowerCase()),
+      textContains: (text, part) => S(text).includes(S(part)),
       logWarn: msg => log(msg, true),
     };
 
