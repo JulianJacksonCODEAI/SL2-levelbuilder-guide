@@ -138,7 +138,7 @@ library.commands.sayAiAnswer = (spriteArg, promptText) => {
 };
 
 // --- CHANGED: plain say takes a value -----------------------------------------
-// gamelab_spriteSay is a pool block. Its config gets {"name": "TEXT",
+// gamelab_spriteSay is a pool block. Its config gets {"name": "SPEECH",
 // "field": false}, as gamelab_spriteSayTime already has. No engine change.
 
 // --- text check: [text] contains [part] (the rule option for routing) --------

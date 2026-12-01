@@ -182,8 +182,8 @@ export const sayAiAnswer: LabBlock = {
 
 // CHANGED existing block: plain `[sprite] say [ ]` (pool block
 // gamelab_spriteSay) takes typed text only today, so Lesson 4 needs a
-// teaching tip to use `say ... for ... seconds` instead. Make TEXT a value
-// input, as in gamelab_spriteSayTime: {"name": "TEXT", "field": false}.
+// teaching tip to use `say ... for ... seconds` instead. Make SPEECH a value
+// input, as in gamelab_spriteSayTime: {"name": "SPEECH", "field": false}.
 // Pool blocks are shared across courses, so this is a request to the pool's
 // owners, not an edit we make in Level Builder.
 
