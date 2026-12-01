@@ -76,8 +76,10 @@
   .note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
   ol.log { margin: 0; padding-left: 20px; font-size: 13px; max-height: 220px; overflow: auto; }
   ol.log li.warn { color: var(--warn); }
-  /* NEW tag on blocks (playground only, not part of the real block) */
-  .blocklyText.new-tag { fill: #fff3b0 !important; font-weight: 800; }
+  /* NEW / CHANGED tags sit beside proposed blocks (playground only; the real blocks have no label) */
+  .tag-badge rect { fill: #fff3b0; stroke: #c9a400; stroke-width: 1; }
+  .tag-badge text { fill: #5a4500; font: 800 11px system-ui, "Segoe UI", sans-serif; }
+  .tag-label .blocklyFlyoutLabelText { fill: #5a4500; font-weight: 800; }
   @media (max-width: 900px) {
     main { display: block; height: auto; }
     .editor { border-right: 0; }
@@ -94,7 +96,7 @@
 <header>
   <div>
     <h1>Prompt Blocks Playground</h1>
-    <p class="sub">Sprite Lab 2 proposal. Blocks tagged <span class="pill-new">NEW</span> are not in the lab yet. AI answers are simulated.</p>
+    <p class="sub">Sprite Lab 2 proposal. Blocks with a <span class="pill-new">NEW</span> tag beside them are not in the lab yet. AI answers are simulated.</p>
   </div>
   <nav aria-label="Demo programs">
     <a href="#demo-1">1. One block (L1–2)</a>
@@ -110,7 +112,7 @@
     <div class="toolbar">
       <button class="primary" id="run" type="button">Run</button>
       <button id="stop" type="button">Stop</button>
-      <span class="legend"><span class="pill-new">NEW</span> proposed block. <span class="pill-new">CHANGED</span> a block that exists, with one change. Untagged blocks exist today; their shapes are close, not exact.</span>
+      <span class="legend">Tags sit beside a block and are not part of it. <span class="pill-new">NEW</span> proposed block. <span class="pill-new">CHANGED</span> a block that exists, with one change. Blocks with no tag exist today; their shapes are close, not exact.</span>
     </div>
     <div id="blockly"></div>
   </section>
@@ -168,7 +170,7 @@
 
   // ---------- block definitions ----------
   // NEW blocks: copied from spritelab2-prompt-blocks.ts (BlockStyles.DEFAULT = 'default',
-  // BlockStyles.TEXT = 'text_blocks'). The playground adds a NEW label to each.
+  // BlockStyles.TEXT = 'text_blocks'). The playground draws a NEW tag beside each one (drawTags), not inside it.
   const NEW_BLOCKS = [
     { type: 'spritelab2_setPersona', message0: 'set persona to %1',
       args0: [{ type: 'input_value', name: 'PERSONA', check: 'String' }],
@@ -207,15 +209,11 @@
       inputsInline: true, previousStatement: null, nextStatement: null, style: 'default',
       tooltip: 'Shows a speech bubble. Type words, or drag in a variable.' },
   ];
-  function tag(defs, text) {
-    defs.forEach(def => {
-      const n = (def.args0 || []).length + 1;
-      def.message0 += ' %' + n;
-      def.args0 = (def.args0 || []).concat([{ type: 'field_label', text: text, class: 'new-tag' }]);
-    });
-  }
-  tag(NEW_BLOCKS, 'NEW');
-  tag(CHANGED_BLOCKS, 'CHANGED');
+  // Which blocks get a tag. The tag is drawn beside the block (drawTags), not inside it,
+  // so each block looks the way spritelab2-prompt-blocks.ts defines it.
+  const BLOCK_TAGS = {};
+  NEW_BLOCKS.forEach(def => { BLOCK_TAGS[def.type] = 'NEW'; });
+  CHANGED_BLOCKS.forEach(def => { BLOCK_TAGS[def.type] = 'CHANGED'; });
 
   // Existing blocks, rebuilt for the playground. setSystemPrompt and askAI copy the lab's
   // definitions; the others are close copies of blocks seen in the lab.
@@ -348,19 +346,21 @@
   const nShadow = (n) => ({ shadow: { type: 'math_number', fields: { NUM: n } } });
   const vBlock = (name) => ({ block: { type: 'variables_get', fields: { VAR: { name: name } } } });
   const blk = (type, inputs, fields) => ({ kind: 'block', type: type, inputs: inputs, fields: fields });
+  const tagLabel = (text) => ({ kind: 'label', text: text, 'web-class': 'tag-label' });
   const toolbox = {
     kind: 'categoryToolbox',
     contents: [
       { kind: 'category', name: 'AI', colour: C.ai, contents: [
         blk('spritelab2_setSystemPrompt', { PROMPT: tShadow() }),
+        blk('spritelab2_askAI', { PROMPT: tShadow(), VAR: vBlock('aiResponse') }),
+        blk('spritelab2_askAIWithChoices', { PROMPT: tShadow(), CHOICE1: tShadow(), CHOICE2: tShadow(), CHOICE3: tShadow(), VAR: vBlock('aiCheck') }),
+        tagLabel('NEW: proposed blocks'),
         blk('spritelab2_setPersona', { PERSONA: tShadow() }),
         blk('spritelab2_addContext'),
         blk('spritelab2_setOutputFormat', { FORMAT: tShadow() }),
         blk('spritelab2_addConstraint', { RULE: tShadow() }),
         blk('spritelab2_turnOnMemory', { MESSAGES: nShadow(6) }),
         blk('spritelab2_sayAiAnswer', { PROMPT: tShadow() }),
-        blk('spritelab2_askAI', { PROMPT: tShadow(), VAR: vBlock('aiResponse') }),
-        blk('spritelab2_askAIWithChoices', { PROMPT: tShadow(), CHOICE1: tShadow(), CHOICE2: tShadow(), CHOICE3: tShadow(), VAR: vBlock('aiCheck') }),
       ] },
       { kind: 'category', name: 'Events', colour: C.event, contents: [
         blk('spritelab2_whenRun'),
@@ -368,9 +368,10 @@
       ] },
       { kind: 'category', name: 'World', colour: C.ai, contents: [
         blk('gamelab_setPrompt', { QUESTION: tShadow() }),
-        blk('gamelab_spriteSay', { TEXT: tShadow('Hello!') }),
         blk('gamelab_spriteSayTime', { TEXT: tShadow('Hello!'), SECONDS: nShadow(4) }),
         blk('spritelab2_goToScene'),
+        tagLabel('CHANGED: say takes a variable'),
+        blk('gamelab_spriteSay', { TEXT: tShadow('Hello!') }),
       ] },
       { kind: 'category', name: 'Logic', colour: C.logic, contents: [
         blk('controls_if'), { kind: 'block', type: 'controls_if', extraState: { hasElse: true } },
@@ -379,6 +380,7 @@
       { kind: 'category', name: 'Math', colour: C.math, contents: [blk('math_number')] },
       { kind: 'category', name: 'Text', colour: C.text, contents: [
         blk('text'), { kind: 'block', type: 'text_join' },
+        tagLabel('NEW: proposed block'),
         blk('spritelab2_textContains', { PART: tShadow('book') }),
       ] },
       { kind: 'category', name: 'Variables', colour: C.variable, custom: 'VARIABLE' },
@@ -391,6 +393,35 @@
     zoom: { controls: true, wheel: true, startScale: 0.9 }, move: { scrollbars: true, drag: true, wheel: false },
   });
   new ResizeObserver(() => Blockly.svgResize(ws)).observe(document.getElementById('blockly'));
+
+  // ---------- NEW / CHANGED tags, drawn just to the right of each proposed block ----------
+  // The tag lives in the block's SVG group, so it moves with the block, but it is not a field.
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function drawTags() {
+    ws.getAllBlocks(false).forEach(b => {
+      const text = BLOCK_TAGS[b.type];
+      const root = b.getSvgRoot && b.getSvgRoot();
+      if (!text || !root || b.isInsertionMarker()) return;
+      let g = root.querySelector(':scope > .tag-badge');
+      if (!g) {
+        g = document.createElementNS(SVG_NS, 'g');
+        g.setAttribute('class', 'tag-badge');
+        const r = document.createElementNS(SVG_NS, 'rect');
+        r.setAttribute('rx', '4'); r.setAttribute('height', '16');
+        const t = document.createElementNS(SVG_NS, 'text');
+        t.setAttribute('x', '5'); t.setAttribute('y', '12'); t.textContent = text;
+        g.append(r, t);
+        root.appendChild(g);
+        r.setAttribute('width', String(Math.ceil(Math.max(t.getComputedTextLength(), text.length * 7)) + 10));
+      }
+      g.setAttribute('transform', 'translate(' + (b.width + 6) + ', 4)');
+    });
+  }
+  let tagFrame = 0;
+  ws.addChangeListener(() => {
+    cancelAnimationFrame(tagFrame);
+    tagFrame = requestAnimationFrame(() => Blockly.renderManagement.finishQueuedRenders().then(drawTags));
+  });
 
   // ---------- demo programs (#demo-1, #demo-2, #demo-3) ----------
   const B = (type, inputs, fields, extra) => Object.assign({ type: type }, inputs ? { inputs: inputs } : {}, fields ? { fields: fields } : {}, extra || {});
