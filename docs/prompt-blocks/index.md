@@ -59,297 +59,321 @@ CONSTRAINT: ...           add: one line each, no duplicates
 
 `AIDSC2Blocks_turnOnMemory` holds the memory code that `AIDSC2Blocks_sayAiAnswer` also uses. It writes the last N questions and answers above each new question, and the oldest drop off to fit the 1000-character limit.
 
-??? note "`AIDSC2Blocks_setPersona` (category AI)"
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_setPersona</code> (category AI)</summary>
 
-    ```json title="Config"
-    {
-      "func": "setPersona",
-      "blockText": "set persona to {PERSONA}",
-      "args": [{"name": "PERSONA", "type": "String"}],
-      "style": "default"
+```json title="Config"
+{
+  "func": "setPersona",
+  "blockText": "set persona to {PERSONA}",
+  "args": [{"name": "PERSONA", "type": "String"}],
+  "style": "default"
+}
+```
+
+```js title="Helper code"
+// AIDSC2Blocks prompt layers. Shared by setPersona, addContext,
+// setOutputFormat and addConstraint (keep this block in the pool).
+// Joins the system prompt in this order:
+//   <set system prompt text>
+//   PERSONA: ...              set: the last one wins
+//   CONTEXT: <label> <value>  add: the same label replaces its old value
+//   FORMAT: ...               set: the last one wins
+//   CONSTRAINT: ...           add: one line each, no duplicates
+// `set system prompt` is rerouted here so it becomes the top line instead of
+// replacing the layers. Resets on every run, like the lab's system prompt.
+var AIDSC2_layers = {
+  systemPrompt: '',
+  persona: '',
+  contextLabels: [],
+  contextValues: [],
+  format: '',
+  constraints: []
+};
+var AIDSC2_labSetSystemPrompt = setSystemPrompt;
+function AIDSC2_text(value) {
+  return value === undefined || value === null ? '' : String(value);
+}
+function AIDSC2_updateSystemPrompt() {
+  var layers = AIDSC2_layers;
+  var lines = [];
+  var i;
+  if (layers.systemPrompt) {
+    lines.push(layers.systemPrompt);
+  }
+  if (layers.persona) {
+    lines.push('PERSONA: ' + layers.persona);
+  }
+  for (i = 0; i < layers.contextLabels.length; i++) {
+    lines.push(('CONTEXT: ' + layers.contextLabels[i] + ' ' + layers.contextValues[i]).trim());
+  }
+  if (layers.format) {
+    lines.push('FORMAT: ' + layers.format);
+  }
+  for (i = 0; i < layers.constraints.length; i++) {
+    lines.push('CONSTRAINT: ' + layers.constraints[i]);
+  }
+  AIDSC2_labSetSystemPrompt(lines.join('\n'));
+}
+setSystemPrompt = function (text) {
+  AIDSC2_layers.systemPrompt = AIDSC2_text(text);
+  AIDSC2_updateSystemPrompt();
+};
+function setPersona(text) {
+  AIDSC2_layers.persona = AIDSC2_text(text);
+  AIDSC2_updateSystemPrompt();
+}
+```
+
+</details>
+
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_addContext</code> (category AI)</summary>
+
+```json title="Config"
+{
+  "func": "addContext",
+  "blockText": "add context {LABEL} {VALUE}",
+  "args": [
+    {"name": "LABEL", "type": "String", "field": true},
+    {"name": "VALUE"}
+  ],
+  "inline": true,
+  "style": "default"
+}
+```
+
+```js title="Helper code"
+// AIDSC2Blocks: add context. Uses the prompt-layer code in
+// AIDSC2Blocks_setPersona. The same label replaces its old value.
+function addContext(label, value) {
+  var layers = AIDSC2_layers;
+  var key = AIDSC2_text(label);
+  var i = layers.contextLabels.indexOf(key);
+  if (i < 0) {
+    layers.contextLabels.push(key);
+    layers.contextValues.push(AIDSC2_text(value));
+  } else {
+    layers.contextValues[i] = AIDSC2_text(value);
+  }
+  AIDSC2_updateSystemPrompt();
+}
+```
+
+</details>
+
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_setOutputFormat</code> (category AI)</summary>
+
+```json title="Config"
+{
+  "func": "setOutputFormat",
+  "blockText": "set output format to {FORMAT}",
+  "args": [{"name": "FORMAT", "type": "String"}],
+  "style": "default"
+}
+```
+
+```js title="Helper code"
+// AIDSC2Blocks: set output format. Uses the prompt-layer code in
+// AIDSC2Blocks_setPersona. The last one wins.
+function setOutputFormat(text) {
+  AIDSC2_layers.format = AIDSC2_text(text);
+  AIDSC2_updateSystemPrompt();
+}
+```
+
+</details>
+
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_addConstraint</code> (category AI)</summary>
+
+```json title="Config"
+{
+  "func": "addConstraint",
+  "blockText": "add constraint {RULE}",
+  "args": [{"name": "RULE", "type": "String"}],
+  "style": "default"
+}
+```
+
+```js title="Helper code"
+// AIDSC2Blocks: add constraint. Uses the prompt-layer code in
+// AIDSC2Blocks_setPersona. Each rule is added once.
+function addConstraint(text) {
+  var rule = AIDSC2_text(text);
+  if (rule && AIDSC2_layers.constraints.indexOf(rule) < 0) {
+    AIDSC2_layers.constraints.push(rule);
+  }
+  AIDSC2_updateSystemPrompt();
+}
+```
+
+</details>
+
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_turnOnMemory</code> (category AI)</summary>
+
+```json title="Config"
+{
+  "func": "turnOnMemory",
+  "blockText": "turn on memory: keep last {MESSAGES} messages",
+  "args": [{"name": "MESSAGES", "type": "Number"}],
+  "inline": true,
+  "style": "default"
+}
+```
+
+```js title="Helper code"
+// AIDSC2Blocks memory. Shared by turnOnMemory and sayAiAnswer.
+// From turnOnMemory on, each ask AI also sends the last N messages
+// (questions and answers), written above the new question:
+//   Earlier messages in this chat:
+//   User: ...
+//   AI: ...
+//
+//   New message:
+//   <the question>
+// 0 turns memory off (the default, as the lab works today). The oldest
+// messages drop off so the question fits the lab's 1000-character limit.
+// ask AI with answer choices is not changed and not saved.
+// Resets on every run.
+var AIDSC2_memory = {max: 0, messages: []};
+var AIDSC2_MAX_MEMORY = 10;
+var AIDSC2_MAX_PROMPT = 1000;
+var AIDSC2_labAskAI = askAI;
+function AIDSC2_memoryText(messages, question) {
+  if (!messages.length) {
+    return question;
+  }
+  var lines = [];
+  for (var i = 0; i < messages.length; i++) {
+    lines.push((messages[i].role === 'user' ? 'User: ' : 'AI: ') + messages[i].content);
+  }
+  return 'Earlier messages in this chat:\n' + lines.join('\n') +
+    '\n\nNew message:\n' + question;
+}
+function AIDSC2_withMemory(question) {
+  var max = AIDSC2_memory.max;
+  var messages = max ? AIDSC2_memory.messages.slice(-max) : [];
+  while (messages.length &&
+      AIDSC2_memoryText(messages, question).length > AIDSC2_MAX_PROMPT) {
+    messages = messages.slice(1);
+  }
+  return AIDSC2_memoryText(messages, question);
+}
+function AIDSC2_remember(question, answer) {
+  if (AIDSC2_memory.max) {
+    AIDSC2_memory.messages.push({role: 'user', content: question});
+    AIDSC2_memory.messages.push({role: 'ai', content: String(answer)});
+  }
+}
+askAI = function (promptText, variableName, setter) {
+  var question = promptText === undefined || promptText === null ? '' : String(promptText);
+  AIDSC2_labAskAI(AIDSC2_withMemory(question), variableName, function (answer) {
+    AIDSC2_remember(question, answer);
+    if (setter) {
+      setter(answer);
     }
-    ```
+  });
+};
+function turnOnMemory(count) {
+  var n = Math.round(Number(count) || 0);
+  AIDSC2_memory.max = Math.max(0, Math.min(AIDSC2_MAX_MEMORY, n));
+}
+```
 
-    ```js title="Helper code"
-    // AIDSC2Blocks prompt layers. Shared by setPersona, addContext,
-    // setOutputFormat and addConstraint (keep this block in the pool).
-    // Joins the system prompt in this order:
-    //   <set system prompt text>
-    //   PERSONA: ...              set: the last one wins
-    //   CONTEXT: <label> <value>  add: the same label replaces its old value
-    //   FORMAT: ...               set: the last one wins
-    //   CONSTRAINT: ...           add: one line each, no duplicates
-    // `set system prompt` is rerouted here so it becomes the top line instead of
-    // replacing the layers. Resets on every run, like the lab's system prompt.
-    var AIDSC2_layers = {
-      systemPrompt: '',
-      persona: '',
-      contextLabels: [],
-      contextValues: [],
-      format: '',
-      constraints: []
-    };
-    var AIDSC2_labSetSystemPrompt = setSystemPrompt;
-    function AIDSC2_text(value) {
-      return value === undefined || value === null ? '' : String(value);
-    }
-    function AIDSC2_updateSystemPrompt() {
-      var layers = AIDSC2_layers;
-      var lines = [];
-      var i;
-      if (layers.systemPrompt) {
-        lines.push(layers.systemPrompt);
-      }
-      if (layers.persona) {
-        lines.push('PERSONA: ' + layers.persona);
-      }
-      for (i = 0; i < layers.contextLabels.length; i++) {
-        lines.push(('CONTEXT: ' + layers.contextLabels[i] + ' ' + layers.contextValues[i]).trim());
-      }
-      if (layers.format) {
-        lines.push('FORMAT: ' + layers.format);
-      }
-      for (i = 0; i < layers.constraints.length; i++) {
-        lines.push('CONSTRAINT: ' + layers.constraints[i]);
-      }
-      AIDSC2_labSetSystemPrompt(lines.join('\n'));
-    }
-    setSystemPrompt = function (text) {
-      AIDSC2_layers.systemPrompt = AIDSC2_text(text);
-      AIDSC2_updateSystemPrompt();
-    };
-    function setPersona(text) {
-      AIDSC2_layers.persona = AIDSC2_text(text);
-      AIDSC2_updateSystemPrompt();
-    }
-    ```
+</details>
 
-??? note "`AIDSC2Blocks_addContext` (category AI)"
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_sayAiAnswer</code> (category AI)</summary>
 
-    ```json title="Config"
-    {
-      "func": "addContext",
-      "blockText": "add context {LABEL} {VALUE}",
-      "args": [
-        {"name": "LABEL", "type": "String", "field": true},
-        {"name": "VALUE"}
-      ],
-      "inline": true,
-      "style": "default"
-    }
-    ```
+```json title="Config"
+{
+  "func": "sayAiAnswer",
+  "blockText": "{SPRITE} say AI answer to {PROMPT}",
+  "args": [
+    {"name": "SPRITE", "type": "Sprite"},
+    {"name": "PROMPT", "type": "String"}
+  ],
+  "inline": true,
+  "style": "default"
+}
+```
 
-    ```js title="Helper code"
-    // AIDSC2Blocks: add context. Uses the prompt-layer code in
-    // AIDSC2Blocks_setPersona. The same label replaces its old value.
-    function addContext(label, value) {
-      var layers = AIDSC2_layers;
-      var key = AIDSC2_text(label);
-      var i = layers.contextLabels.indexOf(key);
-      if (i < 0) {
-        layers.contextLabels.push(key);
-        layers.contextValues.push(AIDSC2_text(value));
-      } else {
-        layers.contextValues[i] = AIDSC2_text(value);
-      }
-      AIDSC2_updateSystemPrompt();
-    }
-    ```
+```js title="Helper code"
+// AIDSC2Blocks: [sprite] say AI answer to [ ]. Asks the AI and shows the
+// answer in the sprite's speech bubble when it arrives: no variable and no
+// "when answered" event. The blocks below it don't wait.
+// It goes through ask AI, so the prompt layers and memory apply.
+// One question at a time per sprite, like ask AI's one per variable.
+function sayAiAnswer(sprite, promptText) {
+  askAI(promptText, 'AIDSC2_say_' + JSON.stringify(sprite), function (answer) {
+    spriteSay(sprite, answer);
+  });
+}
+```
 
-??? note "`AIDSC2Blocks_setOutputFormat` (category AI)"
+</details>
 
-    ```json title="Config"
-    {
-      "func": "setOutputFormat",
-      "blockText": "set output format to {FORMAT}",
-      "args": [{"name": "FORMAT", "type": "String"}],
-      "style": "default"
-    }
-    ```
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_spriteSayValue</code> (category Sprites)</summary>
 
-    ```js title="Helper code"
-    // AIDSC2Blocks: set output format. Uses the prompt-layer code in
-    // AIDSC2Blocks_setPersona. The last one wins.
-    function setOutputFormat(text) {
-      AIDSC2_layers.format = AIDSC2_text(text);
-      AIDSC2_updateSystemPrompt();
-    }
-    ```
+```json title="Config"
+{
+  "func": "spriteSayValue",
+  "blockText": "{SPRITE} say {SPEECH}",
+  "args": [
+    {"name": "SPRITE", "type": "Sprite"},
+    {"name": "SPEECH"}
+  ],
+  "inline": true,
+  "style": "default"
+}
+```
 
-??? note "`AIDSC2Blocks_addConstraint` (category AI)"
+```js title="Helper code"
+// AIDSC2Blocks: [sprite] say [ ] that takes a variable. Calls the same lab
+// command as the GamelabJr pool's plain say (spriteSay), but SPEECH is a
+// value input, as in say ... for ... seconds, so a variable like aiAnswer
+// plugs in. The bubble lasts as long as plain say's.
+function spriteSayValue(sprite, speech) {
+  spriteSay(sprite, speech === undefined || speech === null ? '' : String(speech));
+}
+```
 
-    ```json title="Config"
-    {
-      "func": "addConstraint",
-      "blockText": "add constraint {RULE}",
-      "args": [{"name": "RULE", "type": "String"}],
-      "style": "default"
-    }
-    ```
+</details>
 
-    ```js title="Helper code"
-    // AIDSC2Blocks: add constraint. Uses the prompt-layer code in
-    // AIDSC2Blocks_setPersona. Each rule is added once.
-    function addConstraint(text) {
-      var rule = AIDSC2_text(text);
-      if (rule && AIDSC2_layers.constraints.indexOf(rule) < 0) {
-        AIDSC2_layers.constraints.push(rule);
-      }
-      AIDSC2_updateSystemPrompt();
-    }
-    ```
+<details class="note" markdown>
+<summary><code>AIDSC2Blocks_textContains</code> (category Text)</summary>
 
-??? note "`AIDSC2Blocks_turnOnMemory` (category AI)"
+```json title="Config"
+{
+  "func": "textContains",
+  "blockText": "{TEXT} contains {PART}",
+  "args": [
+    {"name": "TEXT", "type": "String"},
+    {"name": "PART", "type": "String"}
+  ],
+  "returnType": "Boolean",
+  "inline": true,
+  "style": "text_blocks"
+}
+```
 
-    ```json title="Config"
-    {
-      "func": "turnOnMemory",
-      "blockText": "turn on memory: keep last {MESSAGES} messages",
-      "args": [{"name": "MESSAGES", "type": "Number"}],
-      "inline": true,
-      "style": "default"
-    }
-    ```
+```js title="Helper code"
+// AIDSC2Blocks: [text] contains [ ]. True if the text has the word or
+// phrase in it. Capital letters don't matter. An empty phrase gives false,
+// so an empty slot can't make every check pass.
+// The rule option for routing typed text: if userMessage contains "book".
+function textContains(text, part) {
+  var whole = text === undefined || text === null ? '' : String(text).toLowerCase();
+  var piece = part === undefined || part === null ? '' : String(part).toLowerCase();
+  return piece !== '' && whole.indexOf(piece) >= 0;
+}
+```
 
-    ```js title="Helper code"
-    // AIDSC2Blocks memory. Shared by turnOnMemory and sayAiAnswer.
-    // From turnOnMemory on, each ask AI also sends the last N messages
-    // (questions and answers), written above the new question:
-    //   Earlier messages in this chat:
-    //   User: ...
-    //   AI: ...
-    //
-    //   New message:
-    //   <the question>
-    // 0 turns memory off (the default, as the lab works today). The oldest
-    // messages drop off so the question fits the lab's 1000-character limit.
-    // ask AI with answer choices is not changed and not saved.
-    // Resets on every run.
-    var AIDSC2_memory = {max: 0, messages: []};
-    var AIDSC2_MAX_MEMORY = 10;
-    var AIDSC2_MAX_PROMPT = 1000;
-    var AIDSC2_labAskAI = askAI;
-    function AIDSC2_memoryText(messages, question) {
-      if (!messages.length) {
-        return question;
-      }
-      var lines = [];
-      for (var i = 0; i < messages.length; i++) {
-        lines.push((messages[i].role === 'user' ? 'User: ' : 'AI: ') + messages[i].content);
-      }
-      return 'Earlier messages in this chat:\n' + lines.join('\n') +
-        '\n\nNew message:\n' + question;
-    }
-    function AIDSC2_withMemory(question) {
-      var max = AIDSC2_memory.max;
-      var messages = max ? AIDSC2_memory.messages.slice(-max) : [];
-      while (messages.length &&
-          AIDSC2_memoryText(messages, question).length > AIDSC2_MAX_PROMPT) {
-        messages = messages.slice(1);
-      }
-      return AIDSC2_memoryText(messages, question);
-    }
-    function AIDSC2_remember(question, answer) {
-      if (AIDSC2_memory.max) {
-        AIDSC2_memory.messages.push({role: 'user', content: question});
-        AIDSC2_memory.messages.push({role: 'ai', content: String(answer)});
-      }
-    }
-    askAI = function (promptText, variableName, setter) {
-      var question = promptText === undefined || promptText === null ? '' : String(promptText);
-      AIDSC2_labAskAI(AIDSC2_withMemory(question), variableName, function (answer) {
-        AIDSC2_remember(question, answer);
-        if (setter) {
-          setter(answer);
-        }
-      });
-    };
-    function turnOnMemory(count) {
-      var n = Math.round(Number(count) || 0);
-      AIDSC2_memory.max = Math.max(0, Math.min(AIDSC2_MAX_MEMORY, n));
-    }
-    ```
-
-??? note "`AIDSC2Blocks_sayAiAnswer` (category AI)"
-
-    ```json title="Config"
-    {
-      "func": "sayAiAnswer",
-      "blockText": "{SPRITE} say AI answer to {PROMPT}",
-      "args": [
-        {"name": "SPRITE", "type": "Sprite"},
-        {"name": "PROMPT", "type": "String"}
-      ],
-      "inline": true,
-      "style": "default"
-    }
-    ```
-
-    ```js title="Helper code"
-    // AIDSC2Blocks: [sprite] say AI answer to [ ]. Asks the AI and shows the
-    // answer in the sprite's speech bubble when it arrives: no variable and no
-    // "when answered" event. The blocks below it don't wait.
-    // It goes through ask AI, so the prompt layers and memory apply.
-    // One question at a time per sprite, like ask AI's one per variable.
-    function sayAiAnswer(sprite, promptText) {
-      askAI(promptText, 'AIDSC2_say_' + JSON.stringify(sprite), function (answer) {
-        spriteSay(sprite, answer);
-      });
-    }
-    ```
-
-??? note "`AIDSC2Blocks_spriteSayValue` (category Sprites)"
-
-    ```json title="Config"
-    {
-      "func": "spriteSayValue",
-      "blockText": "{SPRITE} say {SPEECH}",
-      "args": [
-        {"name": "SPRITE", "type": "Sprite"},
-        {"name": "SPEECH"}
-      ],
-      "inline": true,
-      "style": "default"
-    }
-    ```
-
-    ```js title="Helper code"
-    // AIDSC2Blocks: [sprite] say [ ] that takes a variable. Calls the same lab
-    // command as the GamelabJr pool's plain say (spriteSay), but SPEECH is a
-    // value input, as in say ... for ... seconds, so a variable like aiAnswer
-    // plugs in. The bubble lasts as long as plain say's.
-    function spriteSayValue(sprite, speech) {
-      spriteSay(sprite, speech === undefined || speech === null ? '' : String(speech));
-    }
-    ```
-
-??? note "`AIDSC2Blocks_textContains` (category Text)"
-
-    ```json title="Config"
-    {
-      "func": "textContains",
-      "blockText": "{TEXT} contains {PART}",
-      "args": [
-        {"name": "TEXT", "type": "String"},
-        {"name": "PART", "type": "String"}
-      ],
-      "returnType": "Boolean",
-      "inline": true,
-      "style": "text_blocks"
-    }
-    ```
-
-    ```js title="Helper code"
-    // AIDSC2Blocks: [text] contains [ ]. True if the text has the word or
-    // phrase in it. Capital letters don't matter. An empty phrase gives false,
-    // so an empty slot can't make every check pass.
-    // The rule option for routing typed text: if userMessage contains "book".
-    function textContains(text, part) {
-      var whole = text === undefined || text === null ? '' : String(text).toLowerCase();
-      var piece = part === undefined || part === null ? '' : String(part).toLowerCase();
-      return piece !== '' && whole.indexOf(piece) >= 0;
-    }
-    ```
+</details>
 
 ## Test results
 
