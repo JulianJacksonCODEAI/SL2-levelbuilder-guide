@@ -19,6 +19,7 @@ nav = [
     { "Setup tricks" = "setup-tricks.md" },
     { "Lock a function" = "lock-a-function.md" },
     { "Create new blocks" = "create-new-blocks.md" },
+    { "Prompt blocks (proposal)" = "prompt-blocks/index.md" },
   ] },
   { "Reference" = [
     { "JSON properties" = "reference/json-properties.md" },
