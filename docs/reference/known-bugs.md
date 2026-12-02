@@ -10,6 +10,7 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | There is no AI Tutor in Sprite Lab 2. Use an AI Chat level next to the project. | <span class="status unverified">Not yet tested</span> |
 | **when all prompts answered** didn't fire, and **when [key] pressed** didn't fire, in earlier tests. Neither is in the toolbox. | <span class="status unverified">Not yet tested</span> |
 | Level settings are still being redesigned, so JSON keys may be renamed. | <span class="status unverified">Not yet tested</span> |
+| The **Validation** box on the edit page is ignored. Its code never runs, and feedback strings never show. Use a [checklist](../checklists.md). | <span class="status tested">Tested</span> |
 
 ## What changed from old Sprite Lab
 
@@ -18,7 +19,8 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | Old Sprite Lab | Sprite Lab 2 |
 |---|---|
 | Sprite Lab level type | Sprite Lab level with **Enable Lab 2** ticked |
-| JavaScript Validation box, `zCriterionValidationLibrary`, feedback strings | The `objectives` [checklist](../checklists.md) |
+| JavaScript Validation box, `zCriterionValidationLibrary`, feedback strings | Ignored. Use the `objectives` [checklist](../checklists.md). |
+| Helper libraries add code to the level | Still load. `zGameDev` now turns on platform physics. See [Helper libraries](helper-libraries.md). |
 | Initialization blocks run hidden setup code | Not supported. Use a locked, collapsed function. |
 | Start and toolbox XML in the Admin Box; press Run to save | Start mode and toolbox mode pages with a **Save** button |
 | Block pools add blocks | Pools are still listed, but unsupported blocks are left out |
