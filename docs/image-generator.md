@@ -24,12 +24,17 @@ In start mode, new pictures stay in the editor until you click **Save**, like co
 
 Each kind gets a different sentence and different word chips. The first chip is the noun; picking one shows the adjective (and extra) chips.
 
+<details class="info" markdown>
+<summary>Every word chip for each kind</summary>
+
 | Kind | Sentence | Nouns | Adjectives | Extra |
 |---|---|---|---|---|
 | Character | Generate a [adjective] [noun] … [accessory] | robot, insect, axolotl, penguin, cat, dog, unicorn, dumpling, blob, dragon, fox, witch | spooky, robotic, aquatic, magical, cute, grumpy, red, orange, green, blue, purple, pink | crown, boots, hat, glasses, cape |
 | Background | Generate a [adjective] [noun] from [where] | city, clouds, planet, village, castle, cave, volcano, field, swamp, island, forest, mountains, room | underwater, futuristic, spooky, snowy, outer space, tropical, frozen, misty, overgrown, ancient, cheery, candy | inside, far away |
 | Object | Generate a [adjective] [noun] | star, gem, candy, coin, key, apple, heart, ice cream, flower, gift, flame, potion, door | crystal, ancient, glowing, fiery, metallic, spiky | |
 | Block | Generate a block of [adjective] [noun] | bubbles, grass, cheese, ice, magma, cloud, brick, flowers, candy, coral, stone, metal, jelly, wood | dark, crystal, magical, golden, electric, crumbling, overgrown, slimy | |
+
+</details>
 
 Only characters have the **Animated** toggle and Idle, Walk and Jump frames. Objects, backgrounds and blocks are one still picture.
 
@@ -79,7 +84,8 @@ Tested: a snowy forest background, grass platform blocks, a robot platform playe
 
 The **ⓘ** button by **AI prompt** opens **Behind the scenes**. It shows the full prompt sent to the AI: the student's words as the first sentence, then the text the lab always adds. For a background, the added text asks for crisp pixel art on a 128 × 128 grid, a scene with no people or creatures, no border, and no writing.
 
-**How AI made this** is six short panels for students:
+<details class="info" markdown>
+<summary>How AI made this: the six panels students see</summary>
 
 1. A background is a big job (backgrounds have many more pixels than the other kinds)
 2. AI learned from examples
@@ -87,6 +93,8 @@ The **ⓘ** button by **AI prompt** opens **Behind the scenes**. It shows the fu
 4. From noise to picture
 5. Try another picture (Regenerate)
 6. Evaluate the picture (thumbs up or down)
+
+</details>
 
 ### Advanced settings (authors only)
 
@@ -100,7 +108,8 @@ The sliders button by **AI prompt** opens **Advanced**, marked "These settings a
 | Resolution | 128 × 128 (default), 64 × 64 or 32 × 32. |
 | Start from this image | The prompt changes the current picture instead of starting over. |
 
-## Paint tools
+<details class="info" markdown>
+<summary>Paint tools and their keys</summary>
 
 | Tool | Key |
 |---|---|
@@ -112,6 +121,8 @@ The sliders button by **AI prompt** opens **Advanced**, marked "These settings a
 | Brush size 1, 2, 4 | 1, 2, 3 |
 
 Undo and redo are at the top right of the tab. Students can also paint with the keyboard: the arrow keys move a paint cursor, and Space or Enter uses the tool.
+
+</details>
 
 ## Level settings
 
