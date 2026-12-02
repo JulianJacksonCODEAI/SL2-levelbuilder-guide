@@ -6,7 +6,7 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 
 | Issue | Status |
 |---|---|
-| Initialization blocks don't exist. Blocks added at `/edit_blocks/initialization_blocks` never save or run. Use a [locked function](../setup-tricks.md) instead. | <span class="status tested">Tested</span> |
+| Initialization blocks don't exist. `/edit_blocks/initialization_blocks` has no editor or **Save** button: it opens your own copy of the level. Blocks you add there save only to your copy and run as ordinary scene code. Nothing reaches the level, so after **Start Over** they're gone and never run before students' code. Use a [locked function](../setup-tricks.md) instead. Tested again 2026-12-02. | <span class="status tested">Tested</span> |
 | There is no AI Tutor in Sprite Lab 2. Use an AI Chat level next to the project. | <span class="status unverified">Not yet tested</span> |
 | **when all prompts answered** didn't fire, and **when [key] pressed** didn't fire, in earlier tests. Neither is in the toolbox. | <span class="status unverified">Not yet tested</span> |
 | Level settings are still being redesigned, so JSON keys may be renamed. | <span class="status unverified">Not yet tested</span> |
@@ -22,6 +22,9 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | Initialization blocks run hidden setup code | Not supported. Use a locked, collapsed function. |
 | Start and toolbox XML in the Admin Box; press Run to save | Start mode and toolbox mode pages with a **Save** button |
 | Block pools add blocks | Pools are still listed, but unsupported blocks are left out |
+| A block's `color` key sets its color, from the wiki's color guide | `color` is ignored. Use `style` ([Block config](block-config.md#styles)). |
+| Category **Experimental** puts a new block in the toolbox editor | Category doesn't place a new block. Add it to the level's toolbox with the console ([Create new blocks](../create-new-blocks.md)). |
+| **Show Code** shows the commands behind blocks | No Show Code. Use the [console recipe](console-recipes.md#find-the-command-a-block-runs). |
 | Animation library | Images tab with the AI image generator |
 | 22 behaviors | 3 behaviors |
 

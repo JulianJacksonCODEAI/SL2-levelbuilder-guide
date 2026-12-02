@@ -21,6 +21,16 @@ Blockly.getMainWorkspace().getTopBlocks().map(b =>
   b.type + (b.getFieldValue('NAME') ? ': ' + b.getFieldValue('NAME') : ''))
 ```
 
+## Find the command a block runs
+
+Old Sprite Lab had **Show Code**; Sprite Lab 2 doesn't. To see the code a block makes, click the block once (don't drag it), then run:
+
+```js title="Console"
+Blockly.getGenerator().blockToCode(Blockly.getSelected(), true)
+```
+
+For **make new [ ] sprite at [ ]** it prints `makeNewSpriteAnon("Sprite 1", (null));`. The name before `(` is the lab command, which a pool block can call from its helper code or use as its `func` ([Create new blocks](../create-new-blocks.md)). Nothing changes, so you don't need to save.
+
 ## Lock and collapse a function
 
 Change `count_question` to your function's name.
