@@ -72,56 +72,56 @@ Most new blocks start as a copy of a GamelabJr block with the same kind of input
 
 `blockText` places each `{ARG}` slot in the sentence. `func` is the function the block calls. `args` sets each slot's kind of [input](reference/block-config.md#inputs). Other keys: `returnType` (for example `"Boolean"`) makes a value block, `inline` (default `true`), `style` sets the color, and `eventBlock` makes an [event block](reference/block-config.md#event-blocks). There is no `tooltip` key. The wiki's `color` key does nothing in Sprite Lab 2: use `style`.
 
-=== "Block with slots"
+#### Block with slots
 
-    From the existing `gamelab_spriteSayTime` block:
+From the existing `gamelab_spriteSayTime` block:
 
-    ```json title="Config"
-    {
-      "func": "spriteSayTime",
-      "blockText": "{SPRITE}say{TEXT1}for{NUM}seconds",
-      "args": [
-        {"name": "SPRITE", "type": "Sprite"},
-        {"name": "TEXT1", "field": false},
-        {"name": "NUM", "type": "Number", "field": false}
-      ],
-      "style": "default"
-    }
-    ```
+```json title="Config"
+{
+  "func": "spriteSayTime",
+  "blockText": "{SPRITE}say{TEXT1}for{NUM}seconds",
+  "args": [
+    {"name": "SPRITE", "type": "Sprite"},
+    {"name": "TEXT1", "field": false},
+    {"name": "NUM", "type": "Number", "field": false}
+  ],
+  "style": "default"
+}
+```
 
-=== "Block with no slots"
+#### Block with no slots
 
-    A stack block with only words, like `clear memory`:
+A stack block with only words, like `clear memory`:
 
-    ![clear memory block](images/blocks/clear-memory-light.png#only-light){ .block loading=lazy }
-    ![clear memory block](images/blocks/clear-memory-dark.png#only-dark){ .block loading=lazy }
+![clear memory block](images/blocks/clear-memory-light.png#only-light){ .block loading=lazy }
+![clear memory block](images/blocks/clear-memory-dark.png#only-dark){ .block loading=lazy }
 
-    ```json title="Config"
-    {
-      "func": "clearMemory",
-      "blockText": "clear memory",
-      "args": [],
-      "style": "default"
-    }
-    ```
+```json title="Config"
+{
+  "func": "clearMemory",
+  "blockText": "clear memory",
+  "args": [],
+  "style": "default"
+}
+```
 
-=== "Value block"
+#### Value block
 
-    A true or false block that fits in an `if`, like `[text] contains [ ]`:
+A true or false block that fits in an `if`, like `[text] contains [ ]`:
 
-    ```json title="Config"
-    {
-      "func": "textContains",
-      "blockText": "{TEXT} contains {PART}",
-      "args": [
-        {"name": "TEXT", "type": "String"},
-        {"name": "PART", "type": "String"}
-      ],
-      "returnType": "Boolean",
-      "inline": true,
-      "style": "text_blocks"
-    }
-    ```
+```json title="Config"
+{
+  "func": "textContains",
+  "blockText": "{TEXT} contains {PART}",
+  "args": [
+    {"name": "TEXT", "type": "String"},
+    {"name": "PART", "type": "String"}
+  ],
+  "returnType": "Boolean",
+  "inline": true,
+  "style": "text_blocks"
+}
+```
 
 ### Helper code
 
