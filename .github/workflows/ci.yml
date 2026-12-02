@@ -38,5 +38,6 @@ jobs:
             --exclude "levelbuilder-studio\.code\.org"
             --exclude "julianjacksoncodeai\.github\.io"
             --exclude "%7B"
+            --exclude "/videos/[^/]+\.(mp4|vtt|jpg)$"
             "docs/**/*.md" README.md
           fail: true
