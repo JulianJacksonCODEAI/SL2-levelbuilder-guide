@@ -23,6 +23,7 @@ nav = [
   ] },
   { "Reference" = [
     { "JSON properties" = "reference/json-properties.md" },
+    { "Helper libraries" = "reference/helper-libraries.md" },
     { "Console recipes" = "reference/console-recipes.md" },
     { "Blocks" = "reference/blocks.md" },
     { "AI blocks" = "reference/ai-blocks.md" },
