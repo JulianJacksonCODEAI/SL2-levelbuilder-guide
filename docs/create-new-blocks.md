@@ -7,6 +7,14 @@ Any levelbuilder can make a new Sprite Lab 2 block as a block in a Level Builder
 3. [Add it to a toolbox](#3-add-it-to-a-toolbox): the normal way, and the workaround a new pool block needs.
 4. [Check the student view](#4-check-the-student-view).
 
+Watch all four parts step by step, including the toolbox workaround (2:52, with captions). Pause it at any step.
+
+<video controls preload="metadata" poster="../videos/create-new-blocks-poster.jpg" style="width: 100%; max-width: 960px;">
+  <source src="../videos/create-new-blocks.mp4" type="video/mp4">
+  <track kind="captions" src="../videos/create-new-blocks.vtt" srclang="en" label="English">
+  Your browser can't play this video. <a href="../videos/create-new-blocks.mp4">Download it</a>.
+</video>
+
 The [Prompt blocks](prompt-blocks/index.md) were made this way. Every config key and input kind is in [Block config](reference/block-config.md), and [Test and debug](#test-and-debug) explains the form's messages.
 
 Background on the Code.org wiki: [Sprite Lab Block Pools Overview](https://github.com/code-dot-org/code-dot-org/wiki/Sprite-Lab-Block-Pools-Overview) (pools and the block form) and [Navigating the Blockly Workspace Editors](https://github.com/code-dot-org/code-dot-org/wiki/%5BLevelbuilder%5D-Navigating-the-Blockly-Workspace-Editors) (start and toolbox editors). Both were written for the older Sprite Lab, so this page notes where Sprite Lab 2 differs.
