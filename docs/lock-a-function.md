@@ -42,8 +42,12 @@ To protect what's inside, the function must be **collapsed** as well as locked. 
 ![collapsed, locked function](images/blocks/function-locked-light.png#only-light){ .block loading=lazy }
 ![collapsed, locked function](images/blocks/function-locked-dark.png#only-dark){ .block loading=lazy }
 
-!!! note "Why the console says `undefined`"
-    Running a line that only declares a variable, like `const ws = Blockly.getMainWorkspace();`, always prints `undefined`. That's normal. Type `ws` and press ++enter++ to see the workspace. If you see `null`, click the workspace and run the line again.
+<details class="info" markdown>
+<summary>Why the console says <code>undefined</code></summary>
+
+Running a line that only declares a variable, like `const ws = Blockly.getMainWorkspace();`, always prints `undefined`. That's normal. Type `ws` and press ++enter++ to see the workspace. If you see `null`, click the workspace and run the line again.
+
+</details>
 
 !!! warning "Use the braces"
     Keep the `{ }` around the snippet. Without them, running it twice gives "Identifier 'ws' has already been declared."

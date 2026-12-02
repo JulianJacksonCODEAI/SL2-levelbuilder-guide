@@ -4,7 +4,8 @@ This guide shows curriculum writers how to build **Sprite Lab 2** (also called L
 
 Most pages were tried in Level Builder on **2026-11-24**. Pages tested later, such as [Blocks](reference/blocks.md), give their own date. Sprite Lab 2 changes often, so check the date before relying on a detail.
 
-## How to read the status labels
+<details class="info" markdown>
+<summary>How to read the status labels</summary>
 
 | Label | Meaning |
 |---|---|
@@ -12,6 +13,8 @@ Most pages were tried in Level Builder on **2026-11-24**. Pages tested later, su
 | <span class="status untested">Check by hand</span> | Couldn't be checked in a test run (it needs arrow keys, sound or songs). The note says why. |
 | <span class="status unverified">Not yet tested</span> | Comes from the lab's code or a report. Try it on your own test level first. |
 | <span class="status no">Not available</span> | Not in Sprite Lab 2 yet. |
+
+</details>
 
 ## Start here
 

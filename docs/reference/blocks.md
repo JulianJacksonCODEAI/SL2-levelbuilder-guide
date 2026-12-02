@@ -200,8 +200,11 @@ Not checked yet: the limit on AI calls (30 a minute), sharing only within a sect
 
 Limits that aren't about one block, and what changed from old Sprite Lab: [Limits and changes](known-bugs.md).
 
-## How this list was checked
+<details class="info" markdown>
+<summary>How this list was checked</summary>
 
 The blocks were tested in a start-mode preview on 2026-11-25, and nothing was saved. The same day, the list was compared with a reference level that has every working block in its toolbox. The notes on the AI blocks and on **sprite variable** say where that level differs.
 
 The block pictures come from the lab. They switch with the site's light or dark theme.
+
+</details>
