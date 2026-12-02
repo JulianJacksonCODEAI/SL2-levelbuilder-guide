@@ -39,7 +39,6 @@ features = [
   "content.code.select",
   "content.tooltips",
   "navigation.footer",
-  "navigation.indexes",
   "navigation.instant",
   "navigation.path",
   "navigation.sections",
