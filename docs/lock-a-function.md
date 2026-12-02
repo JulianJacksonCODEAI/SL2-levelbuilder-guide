@@ -2,6 +2,14 @@
 
 Use this when students should run a function but not open, change, move or delete it. For example, a function that holds rules the students' own code depends on. Tested 2026-11-24.
 
+Watch it step by step (1:17, with captions). Pause it at any step.
+
+<video controls preload="metadata" poster="../videos/lock-a-function-poster.jpg" style="width: 100%; max-width: 960px;">
+  <source src="../videos/lock-a-function.mp4" type="video/mp4">
+  <track kind="captions" src="../videos/lock-a-function.vtt" srclang="en" label="English">
+  Your browser can't play this video. <a href="../videos/lock-a-function.mp4">Download it</a>.
+</video>
+
 ## What each option protects
 
 | What you do | The function block | The blocks inside it |
