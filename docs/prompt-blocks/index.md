@@ -36,7 +36,7 @@ Set aside: `add to history` / `include last … messages` (replaced by `turn on 
 ## Use the pool blocks in a level
 
 1. On the level's edit page, add `AIDSC2Blocks` to **Block Pools** (keep GamelabJr). Every block in the pool now loads with the level, and its helper code runs before the program.
-2. **Starter code:** the start mode toolbox doesn't list pool blocks, so place them with the console (see [Create new blocks](../create-new-blocks.md#add-a-pool-block-to-a-level)).
+2. **Starter code:** the start mode toolbox doesn't list pool blocks, so place them with the console (see [Create new blocks](../create-new-blocks.md#2-try-it-in-a-level)).
 3. **Toolbox:** the toolbox editor's flyout doesn't offer them either, but a level's own toolbox shows any pool block the level loads. Add them in toolbox mode with the console and **Save**, then check the order in the student view. Copying a toolbox that already has them is easier.
 4. The lab adds a **Platform** and a **Story** category to every toolbox, and both include plain `say`.
 
