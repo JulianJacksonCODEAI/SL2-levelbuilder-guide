@@ -13,13 +13,16 @@ Sprite Lab 2 gets blocks from two places:
 
 The allowlist is `SUPPORTED_SHARED_BLOCK_TYPES` in the lab's code (`apps/src/p5lab/spritelab/lab2/blockly/toolbox/supportedSharedBlocks.ts`). It decides what the default toolbox and the start mode and toolbox mode flyouts offer. A level's own toolbox keeps every block the level loads, so a new pool block reaches students once it's added there (step 6 below).
 
-## What was tested
+<details class="info" markdown>
+<summary>What was tested</summary>
 
 - A level's pool blocks are all **loaded**, including ones not on the allowlist (checked: `gamelab_changePropBy`, `gamelab_bounceOff`, `gamelab_setPromptWith2Choices`).
 - A non-allowlisted pool block **runs** when it is in the code (2026-11-25).
 - A **new pool** with new blocks loads in a level that lists it, runs, and survives a save and reload of the starter code (2026-12-01).
 - New pool blocks placed in a level's **own toolbox** show in the student view, in the categories and order they were placed (2026-12-01).
 - Helper code runs before the program on every run, so a block can keep state for one run. It can also wrap a lab command, for example `set system prompt` or `ask AI` (2026-12-01).
+
+</details>
 
 ## The block editor
 

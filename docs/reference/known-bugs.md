@@ -25,7 +25,10 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | Animation library | Images tab with the AI image generator |
 | 22 behaviors | 3 behaviors |
 
-## Sources
+<details class="info" markdown>
+<summary>Sources</summary>
 
 - The lab's code: `apps/src/p5lab/spritelab/lab2/` (`objectives.ts`, `types.ts`, `levelMode.ts`) in the [code-dot-org repository](https://github.com/code-dot-org/code-dot-org).
 - Pull requests in that repository: 76798 (level mode editor), 75833 (objectives), 76944 (re-checking), 75906 (block catalog), 76727 and 76746 (start and toolbox modes), 77029 (auto-populated categories), 76874, 76916 and 76943 (image limits), 76985 (upload), 77041 (image moderation), 76756 (AI access), 76722 (ask AI with choices).
+
+</details>
