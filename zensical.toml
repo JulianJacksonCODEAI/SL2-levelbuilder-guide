@@ -26,6 +26,7 @@ nav = [
     { "Helper libraries" = "reference/helper-libraries.md" },
     { "Console recipes" = "reference/console-recipes.md" },
     { "Blocks" = "reference/blocks.md" },
+    { "Block config" = "reference/block-config.md" },
     { "AI blocks" = "reference/ai-blocks.md" },
     { "Limits and changes" = "reference/known-bugs.md" },
   ] },
