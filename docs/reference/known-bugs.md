@@ -11,6 +11,8 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | **when all prompts answered** didn't fire, and **when [key] pressed** didn't fire, in earlier tests. Neither is in the toolbox. | <span class="status unverified">Not yet tested</span> |
 | Level settings are still being redesigned, so JSON keys may be renamed. | <span class="status unverified">Not yet tested</span> |
 | The **Validation** box on the edit page is ignored. Its code never runs, and feedback strings never show. Use a [checklist](../checklists.md). | <span class="status tested">Tested</span> |
+| The function settings on the edit page do nothing: **Use modal function editor**, **Make shared functions and behaviors available**, **Auto-open function definition** and **Enable param editing in function blocks**. See [Functions and behaviors](functions-and-behaviors.md#function-settings-on-the-edit-page). Tested 2026-12-02. | <span class="status tested">Tested</span> |
+| Custom behaviors don't run. **sprite begins** with a behavior you defined does nothing, and there's no error. Only the three built-in behaviors work. See [Functions and behaviors](functions-and-behaviors.md#behaviors). Tested 2026-12-02. | <span class="status tested">Tested</span> |
 
 ## What changed from old Sprite Lab
 
@@ -29,6 +31,9 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | **Show Code** shows the commands behind blocks | No Show Code. Use the [console recipe](console-recipes.md#find-the-command-a-block-runs). |
 | Animation library | Images tab with the AI image generator |
 | 22 behaviors | 3 behaviors |
+| Shared behaviors, and students can make their own with **Create a Behavior** | Not available. Custom behaviors don't run. |
+| Students edit functions and behaviors in a pop-up (**Use modal function editor**) | Students edit functions on the workspace. The setting does nothing. |
+| **Make invisible to users** hides a function that runs in the background | The program stops with "… is not defined". Lock and collapse the function instead. |
 
 <details class="info" markdown>
 <summary>Sources</summary>

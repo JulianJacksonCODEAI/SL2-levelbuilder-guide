@@ -33,7 +33,7 @@ Locking a function this way doesn't protect the blocks inside it; students can s
     ![Category block named Events](images/blocks/toolbox-category-dark.png#only-dark){ .block loading=lazy }
 
 3. Place blocks from the other categories under it. Those blocks appear in that category for students.
-4. For Variables or Functions, drag an **Auto-populated Category** block and choose Variables or Functions.
+4. For Variables or Functions, drag an **Auto-populated Category** block and choose Variables or Functions. It has no Behaviors option; put the behavior blocks in a plain **Category** block.
 
     ![Auto-populated Category block set to Variables](images/blocks/toolbox-auto-category-light.png#only-light){ .block loading=lazy }
     ![Auto-populated Category block set to Variables](images/blocks/toolbox-auto-category-dark.png#only-dark){ .block loading=lazy }

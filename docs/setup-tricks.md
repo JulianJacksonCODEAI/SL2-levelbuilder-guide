@@ -12,7 +12,7 @@ Sprite Lab 2 has no initialization blocks (hidden code that runs first; see [Lim
     ![collapsed, locked function](images/blocks/function-locked-dark.png#only-dark){ .block loading=lazy }
 
 !!! danger "Don't make it invisible"
-    Setting the function to invisible makes the program fail with a "not defined" error. <span class="status unverified">Not yet tested</span>
+    Setting the function to invisible stops the program. The browser console shows `SpriteLab2 execution error (program halted): … is not defined`. Students see no error. <span class="status tested">Tested</span> 2026-12-02. See [Functions and behaviors](reference/functions-and-behaviors.md#dont-hide-a-function).
 
 ## Set a background before students' code <span class="status tested">Tested</span>
 
@@ -22,7 +22,7 @@ There's no level setting for a starting background. Set it in the starter code i
 2. Put a call to that function first under **when run**.
 3. To keep students from changing it, [lock and collapse](reference/console-recipes.md#lock-and-collapse-a-function) the function, then **Save**.
 
-Each scene has its own **when run**, so add the call to every scene that needs the background. Tested 2026-12-02: a locked, collapsed function that sets the background color changed the preview as soon as it was called from **when run**.
+Each scene has its own **when run** and its own functions. Every scene that needs the background needs its own copy of the function and the call. See [Each scene has its own functions](reference/functions-and-behaviors.md#each-scene-has-its-own-functions). Tested 2026-12-02: a locked, collapsed function that sets the background color changed the preview as soon as it was called from **when run**.
 
 ## Other tips
 

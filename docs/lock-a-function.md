@@ -1,6 +1,6 @@
 # Lock a function <span class="status tested">Tested</span>
 
-Use this when students should run a function but not open, change, move or delete it. For example, a function that holds rules the students' own code depends on. Tested 2026-11-24.
+Use this when students should run a function but not open, change, move or delete it. For example, a function that holds rules the students' own code depends on. Tested 2026-11-24. The menu lock and invisible rows were tested again 2026-12-02.
 
 Watch it step by step (1:17, with captions). Pause it at any step.
 
@@ -19,6 +19,8 @@ Watch it step by step (1:17, with captions). Pause it at any step.
 | Make it invisible | Disappears | **Doesn't work:** the program stops with "… is not defined" |
 
 To protect what's inside, the function must be **collapsed** as well as locked. The menu has no Collapse option, so use the console.
+
+The edit page's **Use modal function editor** setting doesn't protect functions either. It does nothing in Sprite Lab 2. See [Functions and behaviors](reference/functions-and-behaviors.md#function-settings-on-the-edit-page).
 
 ## Lock and collapse (console)
 

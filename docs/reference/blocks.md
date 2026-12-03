@@ -69,7 +69,7 @@ These blocks only work for accounts with AI turned on. For what they do when a c
 
 ## Behaviors
 
-Sprite Lab 2 has three behaviors: moving left, moving with arrow keys, and patrolling left and right. Old Sprite Lab had 22.
+Sprite Lab 2 has three behaviors: moving left, moving with arrow keys, and patrolling left and right. Old Sprite Lab had 22. You can't add your own behaviors; see [Functions and behaviors](functions-and-behaviors.md#behaviors).
 
 | Block | What it does | Status |
 |---|---|---|
@@ -123,7 +123,7 @@ Sprite Lab 2 has three behaviors: moving left, moving with arrow keys, and patro
 | ![function definition](../images/blocks/procedures-defnoreturn-light.png#only-light){ .block loading=lazy }![function definition](../images/blocks/procedures-defnoreturn-dark.png#only-dark){ .block loading=lazy } | <span class="block-name" id="procedures_defnoreturn">function definition</span> <code>procedures_defnoreturn</code><br>A named group of blocks, shown inside a green Function frame. <details class="block-details"><summary>Details<span class="sr-only"> for function definition</span></summary><p>Hat: starts a script<br>Functions can't take inputs or return values.</p></details> | <span class="status tested">Tested</span> |
 | ![function call](../images/blocks/procedures-callnoreturn-light.png#only-light){ .block loading=lazy }![function call](../images/blocks/procedures-callnoreturn-dark.png#only-dark){ .block loading=lazy } | <span class="block-name" id="procedures_callnoreturn">function call</span> <code>procedures_callnoreturn</code><br>Runs a function. <details class="block-details"><summary>Details<span class="sr-only"> for function call</span></summary><p>Stack: snaps into a script</p></details> | <span class="status tested">Tested</span> |
 
-To stop students from changing a function, see [Lock a function](../lock-a-function.md).
+How students make and edit functions: [Functions and behaviors](functions-and-behaviors.md). To stop students from changing a function, see [Lock a function](../lock-a-function.md).
 
 ## Logic
 
