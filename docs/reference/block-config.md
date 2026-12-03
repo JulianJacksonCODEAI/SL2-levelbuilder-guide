@@ -66,6 +66,8 @@ Each option is a pair: the words students see, then the value your function gets
 
 With `"type": "String"`, the value is passed as text. GamelabJr blocks do the same thing without `type`, by writing each value with escaped quotes: `["follow", "\"follow\""]`. Both work.
 
+To offer fewer options in one level without changing the block, see [Limit a dropdown's options in one level](console-recipes.md#limit-a-dropdowns-options-in-one-level).
+
 !!! danger "A dropdown needs `type` or quotes"
     Without either, the block passes the form's check but the program stops when it runs. The stage just stops changing, and the browser console says `SpriteLab2 execution error (program halted): avoid is not defined`.
 

@@ -104,6 +104,42 @@ Use this to turn a scene you built in your own copy of a level into starter code
 
 Loading replaces every block in the open scene. Only blocks are copied, not images.
 
+## Limit a dropdown's options in one level
+
+Use this to give beginners fewer choices, for example two behaviors instead of four. Only this level changes, not the block. <span class="status tested">Tested</span> 2026-12-03, without the final **Save**.
+
+1. Open toolbox mode: `/levels/{level ID}/edit_blocks/toolbox_blocks`, then the **Code** tab and the console.
+2. Click the block once (don't drag it), then list its dropdowns and their values:
+
+    ```js title="Console"
+    Blockly.getSelected().inputList.flatMap(i => i.fieldRow)
+      .filter(f => f.getOptions)
+      .map(f => f.name + ': ' + f.getOptions(false).map(o => o[1]).join(', '))
+    ```
+
+    For **sprite begins** it prints `BEHAVIOR: patrollingOnBlocks, wanderingOnBlocks, followingPlayerOnBlocks, floating`.
+
+3. Change `BEHAVIOR` to the dropdown's name and `keep` to the values to offer, copied exactly. The first one is the starting choice.
+
+    ```js title="Console"
+    {
+      const f = Blockly.getSelected().getField('BEHAVIOR');
+      const keep = ['patrollingOnBlocks', 'floating'];
+      const x = Blockly.utils.xml.createElement('field');
+      x.setAttribute('name', f.name);
+      x.setAttribute('config', keep.join(','));
+      x.textContent = keep[0];
+      f.loadState(Blockly.utils.xml.domToText(x));
+    }
+    ```
+
+4. Drag any block a little, wait about 5 seconds, then click **Save**.
+
+Students see only those options, with their usual words ("patrolling left and right", "floating"), in the toolbox and on blocks they drag out. The limit stays when their project saves. The same steps should work in start mode, for a block in the starter code. <span class="status unverified">Not yet tested</span>
+
+!!! note "How it works"
+    Old Sprite Lab did this with a `config` attribute in the block XML. Sprite Lab 2 saves each dropdown's value as a small piece of XML, and still reads `config` from it.
+
 ## Blockly basics
 
 Blocks save as JSON (XML is the older format). `Blockly.serialization.blocks.save(block)` returns a block's JSON, and `Blockly.serialization.blocks.append(json, workspace)` adds one. Saved attributes include `x`, `y`, `collapsed`, `disabled` and `data`.
