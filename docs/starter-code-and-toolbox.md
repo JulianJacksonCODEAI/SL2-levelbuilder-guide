@@ -12,6 +12,8 @@
     ![when run block](images/blocks/when-run-light.png#only-light){ .block loading=lazy }
     ![when run block](images/blocks/when-run-dark.png#only-dark){ .block loading=lazy }
 
+    Blocks stay where you put them: students see each stack in the same spot. To spread out event blocks, drag them apart.
+
 4. Click **Save** at the top of the page. The status changes from "Not saved" to "Saved".
 5. Open the level and click **Start Over** to see your change.
 
@@ -46,6 +48,8 @@ Other right-click options, such as **Disable Next Connection**, are on [Editors 
 
 !!! warning "Don't make Variables twice"
     A Category block named "Variables" next to an Auto-populated Variables block gives students two Variables categories, and one of them is empty. Use the Auto-populated block on its own.
+
+To give a block's dropdown fewer options in this level, see [Limit a dropdown's options in one level](reference/console-recipes.md#limit-a-dropdowns-options-in-one-level).
 
 ### The default toolbox
 

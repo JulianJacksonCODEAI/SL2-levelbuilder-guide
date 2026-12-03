@@ -14,7 +14,17 @@ There is no separate Sprite Lab 2 level type. You make a regular Sprite Lab leve
 
 ## Instructions
 
-Long Instructions use Markdown. `## Title` and `### Subtitle` show as headings in the student's Instructions panel.
+Long Instructions use Markdown. `## Title` and `### Subtitle` show as headings in the student's Instructions panel. HTML and pictures work too, but block XML doesn't, and the other instructions settings do nothing. See [Other edit page settings](reference/edit-page-settings.md#instructions).
+
+## Suggested order
+
+1. Decide what students will make, and build it first as your own project.
+2. Make the level and set its [level mode](level-modes.md).
+3. Make the images in start mode's [Images tab](image-generator.md). Blocks pick images by name from the level's images, so make them before the blocks.
+4. Build the [toolbox and starter code](starter-code-and-toolbox.md). Lock the blocks students shouldn't change.
+5. Play the level as a student to check that the toolbox has every block they need.
+6. Write the instructions, then add a [checklist](checklists.md) and [callouts](reference/level-types.md#callouts) if the level needs them.
+7. Tick **Hide Share and Remix buttons in header**, unless it's the end of a project. Most other old settings do nothing ([Other edit page settings](reference/edit-page-settings.md)).
 
 ## Block pools
 

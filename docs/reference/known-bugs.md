@@ -16,6 +16,7 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | The function settings on the edit page do nothing: **Use modal function editor**, **Make shared functions and behaviors available**, **Auto-open function definition** and **Enable param editing in function blocks**. See [Functions and behaviors](functions-and-behaviors.md#function-settings-on-the-edit-page). Tested 2026-12-02. | <span class="status tested">Tested</span> |
 | Custom behaviors don't run. **sprite begins** with a behavior you defined does nothing, and there's no error. Only the three built-in behaviors work. See [Functions and behaviors](functions-and-behaviors.md#behaviors). Tested 2026-12-02. | <span class="status tested">Tested</span> |
 | **Authored Hints** and the edit page's **Callouts** section do nothing. Students see no hint and no pop-up. Use the instructions, a checklist and the `callouts` JSON key. See [Level types](level-types.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
+| Most other old edit page settings do nothing: Short Instructions, Instructions Icon, Teacher Only Markdown (on the level page), Embed, control buttons, Pause, the **Animations** section and more. **Hide Share and Remix buttons** and **Submittable** work. See [Other edit page settings](edit-page-settings.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
 
 ## What changed from old Sprite Lab
 
@@ -42,6 +43,10 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | Authored hints behind a light bulb | Not shown. Put help in the instructions or a checklist. |
 | Pop-up callouts started by `#triggercallout=` links | Not shown. Use arrows from the [`callouts` key](level-types.md#callouts). |
 | Making a level from a project | No tool. [Copy a scene into start mode](console-recipes.md#copy-a-scene-into-start-mode) with the console. |
+| Block XML in the instructions shows a block picture | Shows nothing. Use a screenshot. |
+| A `config` attribute in the block XML limits a dropdown's options | Still read. Add it with the [console](console-recipes.md#limit-a-dropdowns-options-in-one-level). |
+| Costumes from the **Animations** section, an Animation tab | The section is ignored. Make images in the Images tab in start mode. |
+| On-screen arrow buttons and a Pause button from **Control Buttons** | Not shown. Arrow buttons come with [`zGameDev`](helper-libraries.md#platform-games-need-zgamedev). |
 
 <details class="info" markdown>
 <summary>Sources</summary>
