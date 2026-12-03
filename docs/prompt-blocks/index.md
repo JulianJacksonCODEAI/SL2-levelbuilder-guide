@@ -2,7 +2,7 @@
 
 New Sprite Lab 2 blocks for the AI in Your Program unit: prompt layers, memory, a one-step ask, a text check, and a `say` that takes a variable. They come from the "Possible GenAI Prompting Techniques" section of the AI Discoveries Development Playbook board.
 
-All eight run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDSC2Blocks`). They were tested on 2026-12-01 with the real AI, saved in a test level, and shown in a student toolbox. They aren't lab blocks yet: for launch, engineering would still build them into the lab (see [For engineers](#for-engineers)). The same ideas can also be built with today's blocks; see [Works today](#works-today-no-new-blocks).
+All eight run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDSC2Blocks`). They were tested on 2026-12-01 with the real AI, saved in a test level, and shown in a student toolbox. They aren't lab blocks yet: for launch, engineering would still build them into the lab. The same ideas can also be built with today's blocks; see [Works today](#works-today-no-new-blocks).
 
 ## Links
 
@@ -380,6 +380,9 @@ function textContains(text, part) {
 
 Tested on 2026-12-01 in Level Builder with the real AI. Both test scenes survive a save and reload with no unknown blocks.
 
+<details class="note" markdown>
+<summary>The 7 tests and what happened</summary>
+
 | Block | Test | Result |
 |---|---|---|
 | The four prompt layers | `set system prompt`, then each layer, then `ask AI "Are you a zookeeper?"` | The AI got every line in order. The same context label replaced its old value, and a repeated constraint was added once. 3 of 3 answers started with "Yes" and never said "zookeeper". |
@@ -390,39 +393,7 @@ Tested on 2026-12-01 in Level Builder with the real AI. Both test scenes survive
 | `contains` | "I want a book please" with "book", "I want A BOOK please" with "book", and an empty slot | `true`, `false`, `true`: a plain substring check, so capital letters matter |
 | Student toolbox | A level toolbox with all eight added | All eight show (AI, Sprites, Text), and every other category kept its order. |
 
-## How to build a lab block
-
-For launch, each block becomes a lab block that engineering adds to Sprite Lab 2.
-
-1. Open [Blockly Developer Tools](https://raspberrypifoundation.github.io/blockly-samples/examples/developer-tools/index.html). It runs online with nothing to install, and it saves blocks in your browser.
-2. Add the block's inputs and fields, and pick its shape: a stack block (`previousStatement`/`nextStatement`) or a value block (`output`).
-3. Export the **JSON** block definition and the **JavaScript** code stub.
-4. Make three changes for Sprite Lab 2:
-    - Name it `spritelab2_…`.
-    - Replace `colour` with the lab's `style` (`BlockStyles.DEFAULT` for AI blocks, `BlockStyles.TEXT` for text blocks).
-    - Change the code stub to call a lab command, as `set system prompt` does: `setSystemPrompt(...)`.
-5. Try the block in the playground, then hand the definition to engineering.
-
-Level Builder's `/pools` editor uses a different format (`blockText` and `args`). See [Pool block code](#pool-block-code) and [Create new blocks](../create-new-blocks.md).
-
-## For engineers
-
-What the pool version still needs from engineering, smallest first:
-
-1. **Allowlist the pool.** `SUPPORTED_SHARED_BLOCK_TYPES` (`toolbox/supportedSharedBlocks.ts`) filters the default toolbox and the toolbox editor's flyout to 25 pool blocks, so levelbuilders can't drag `AIDSC2Blocks_*` into a toolbox. A level's own toolbox already keeps them (`filterToolboxToRegisteredBlocks`). Add the eight types, or allow every block of a pool the level lists.
-2. **Hide the AI pool blocks when AI is off.** `withoutAiBlocks` (`toolbox/aiBlocks.ts`) strips only `AI_BLOCK_TYPES`, so the six AI pool blocks would still show. They fail safely: each one goes through `setSystemPrompt` or `askAI`, so `canAskAi()` shows the refusal.
-3. **Plain `say` takes a value.** `gamelab_spriteSay` has `SPEECH` as a field. Making it `"field": false`, as `gamelab_spriteSayTime` has for `TEXT1`, removes the need for the pool's second `say`. This is the GamelabJr pool owners' call.
-4. **Port to lab blocks before launch.** The pool versions reassign command globals (`setSystemPrompt`, `askAI`) in the interpreter, and pool configs have no `tooltip` key or path through `localizeBlocks.ts`. The pool helper code is the tested reference for how each block should behave.
-
-For the lab blocks, the model is `apps/src/p5lab/spritelab/lab2/blockly/blockDefinitions/setSystemPrompt.ts`. Each new block is `{definition, generator}`, the same as that file.
-
-- Add each block to `labBlockDefinitions` in `blockDefinitions/index.ts`.
-- Put the AI blocks in `AI_BLOCK_TYPES` (`toolbox/aiBlocks.ts`) and `contains` in the Text category.
-- Add the commands to `SpriteLab2Engine.js` next to `library.commands.setSystemPrompt`, in the same per-run closure, so everything resets on Run.
-- The prompt blocks add labeled lines (PERSONA, CONTEXT, FORMAT, CONSTRAINT) after the student's `set system prompt` text. `buildSystemPrompt()` still puts the lab's hidden rules first.
-- Memory needs no change to `ai/text/askAi.ts`. The last few questions and answers are written above the new question, and the oldest drop off to fit the 1000-character limit. Answer-choice checks aren't saved.
-- Plain `say` (`gamelab_spriteSay`) is a shared pool block. The change is `{"name": "SPEECH", "field": false}`.
-- Add block text and tooltips to localization.
+</details>
 
 ## Works today, no new blocks
 
