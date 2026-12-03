@@ -30,7 +30,7 @@ These settings are under **Blockly Options** on the edit page. None of them does
 
 ## Don't hide a function
 
-**Make invisible to users** stops the program. The browser console shows `SpriteLab2 execution error (program halted): paint_sky is not defined`, but students see no error.
+Sprite Lab 2's right-click menu has no **Make invisible to users** item, but a block's saved JSON can still hide it. A hidden function stops the program. The browser console shows `SpriteLab2 execution error (program halted): paint_sky is not defined`, but students see no error.
 
 To keep setup code away from students, [lock and collapse the function](../lock-a-function.md) instead. See [Setup tricks](../setup-tricks.md).
 

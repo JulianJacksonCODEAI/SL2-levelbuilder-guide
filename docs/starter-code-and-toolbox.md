@@ -2,7 +2,7 @@
 
 ## Starter code
 
-1. Open `/levels/{level ID}/edit_blocks/start_sources`.
+1. Open `/levels/{level ID}/edit_blocks/start_sources`. Don't use the edit page's **Edit Start Blocks** link: in Sprite Lab 2 it opens only your own copy of the level. See [Editors and right-click menu](reference/editors-and-menu.md).
 2. Click the **Code** tab. The page says "You are editing start sources."
 
     ![Start mode: the yellow bar says You are editing start sources, with the toolbox, workspace and preview](images/levelbuilder/start-mode.png){ .screenshot }
@@ -22,7 +22,11 @@
 
 Right-click a block and choose **Make Undeletable to Users**, **Make Immovable to Users** or **Make Uneditable to Users**. The change only saves after another edit: drag any block a little, wait about 5 seconds, then click **Save**.
 
+To lock every block in the scene at once, right-click an empty spot and choose **Make ALL Blocks Undeletable**, **Uneditable** or **Unmovable**. Tested 2026-12-03 with Undeletable.
+
 Locking a function this way doesn't protect the blocks inside it; students can still drag them out. To lock a function so nothing inside can change, collapse it too. See [Lock a function](lock-a-function.md).
+
+Other right-click options, such as **Disable Next Connection**, are on [Editors and right-click menu](reference/editors-and-menu.md).
 
 ## Toolbox
 
