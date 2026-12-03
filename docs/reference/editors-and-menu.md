@@ -30,7 +30,7 @@ To tell students which blocks to use, say so in the instructions or a [checklist
 
 ### Solution and exemplar
 
-The old solution editor doesn't exist. Sprite Lab 2 has an exemplar page instead, at `/levels/{level ID}/edit_exemplar`. It opens the level with a **Save** button. <span class="status unverified">Not yet tested</span>: saving an exemplar, and how teachers see it.
+The old solution editor doesn't exist. Sprite Lab 2 has an exemplar page instead, at `/levels/{level ID}/edit_exemplar`. It opens the level with a **Save** button. <span class="status unverified">Not yet tested</span>: saving an exemplar, and how teachers see it. The edit page's **Example Solutions** box is for old Sprite Lab projects (see [Level types](level-types.md#example-solutions)).
 
 ## Right-click a block (start mode)
 
