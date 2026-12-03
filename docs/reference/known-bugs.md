@@ -15,6 +15,7 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | The **Validation** box on the edit page is ignored. Its code never runs, and feedback strings never show. Use a [checklist](../checklists.md). | <span class="status tested">Tested</span> |
 | The function settings on the edit page do nothing: **Use modal function editor**, **Make shared functions and behaviors available**, **Auto-open function definition** and **Enable param editing in function blocks**. See [Functions and behaviors](functions-and-behaviors.md#function-settings-on-the-edit-page). Tested 2026-12-02. | <span class="status tested">Tested</span> |
 | Custom behaviors don't run. **sprite begins** with a behavior you defined does nothing, and there's no error. Only the three built-in behaviors work. See [Functions and behaviors](functions-and-behaviors.md#behaviors). Tested 2026-12-02. | <span class="status tested">Tested</span> |
+| **Authored Hints** and the edit page's **Callouts** section do nothing. Students see no hint and no pop-up. Use the instructions, a checklist and the `callouts` JSON key. See [Level types](level-types.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
 
 ## What changed from old Sprite Lab
 
@@ -38,6 +39,9 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | **Make invisible to users** hides a function that runs in the background | Not in the menu. A hidden function stops the program with "… is not defined". Lock and collapse the function instead. |
 | Solution, required and recommended block editors | Not supported. Required and recommended blocks are never read. There's an exemplar page instead (not yet tested). See [Editors and right-click menu](editors-and-menu.md). |
 | **Set limit** and **Lock to parent block** in the right-click menu | Not available. |
+| Authored hints behind a light bulb | Not shown. Put help in the instructions or a checklist. |
+| Pop-up callouts started by `#triggercallout=` links | Not shown. Use arrows from the [`callouts` key](level-types.md#callouts). |
+| Making a level from a project | No tool. [Copy a scene into start mode](console-recipes.md#copy-a-scene-into-start-mode) with the console. |
 
 <details class="info" markdown>
 <summary>Sources</summary>

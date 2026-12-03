@@ -70,6 +70,40 @@ Blockly.serialization.blocks.append(
   Blockly.getMainWorkspace())
 ```
 
+## List scene ids
+
+A [callout](level-types.md#callouts) that points at a scene needs the scene's id. Open the level or start mode, then run:
+
+```js title="Console"
+[...document.querySelectorAll('[id^="scene-option-"]')].map(e =>
+  e.id.replace('scene-option-', '') + '  ' + e.textContent.trim())
+```
+
+The first scene's id is usually `scene-1`. Nothing changes, so you don't need to save. <span class="status tested">Tested</span> 2026-12-03
+
+## Copy a scene into start mode
+
+Use this to turn a scene you built in your own copy of a level into starter code. <span class="status tested">Tested</span> 2026-12-03, without the final **Save**.
+
+1. Open your own copy of the level (`/levels/{level ID}`) and open the scene. Run:
+
+    ```js title="Console"
+    sessionStorage.setItem('copiedScene', JSON.stringify(
+      Blockly.serialization.workspaces.save(Blockly.getMainWorkspace())))
+    ```
+
+2. In the same browser tab, open start mode for the level that gets the scene. Open the scene to replace, or add one from the scene menu with **New scene…**.
+3. Run:
+
+    ```js title="Console"
+    Blockly.serialization.workspaces.load(
+      JSON.parse(sessionStorage.getItem('copiedScene')), Blockly.getMainWorkspace())
+    ```
+
+4. Click **Run scene** to check it, then **Save**.
+
+Loading replaces every block in the open scene. Only blocks are copied, not images.
+
 ## Blockly basics
 
 Blocks save as JSON (XML is the older format). `Blockly.serialization.blocks.save(block)` returns a block's JSON, and `Blockly.serialization.blocks.append(json, workspace)` adds one. Saved attributes include `x`, `y`, `collapsed`, `disabled` and `data`.
