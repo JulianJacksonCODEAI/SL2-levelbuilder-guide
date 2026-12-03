@@ -7,6 +7,8 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | Issue | Status |
 |---|---|
 | Initialization blocks don't exist. `/edit_blocks/initialization_blocks` has no editor or **Save** button: it opens your own copy of the level. Blocks you add there save only to your copy and run as ordinary scene code. Nothing reaches the level, so after **Start Over** they're gone and never run before students' code. Use a [locked function](../setup-tricks.md) instead. Tested again 2026-12-02. | <span class="status tested">Tested</span> |
+| Only the start and toolbox editors work. The solution, required and recommended block editors open your own copy of the level, and Sprite Lab 2 never reads required or recommended blocks. See [Editors and right-click menu](editors-and-menu.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
+| **Disable Block** also stops every block under it in the stack, and students can't turn it back on. See [Editors and right-click menu](editors-and-menu.md#disable-block). Tested 2026-12-03. | <span class="status tested">Tested</span> |
 | There is no AI Tutor in Sprite Lab 2. Use an AI Chat level next to the project. | <span class="status unverified">Not yet tested</span> |
 | **when all prompts answered** didn't fire, and **when [key] pressed** didn't fire, in earlier tests. Neither is in the toolbox. | <span class="status unverified">Not yet tested</span> |
 | Level settings are still being redesigned, so JSON keys may be renamed. | <span class="status unverified">Not yet tested</span> |
@@ -33,7 +35,9 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | 22 behaviors | 3 behaviors |
 | Shared behaviors, and students can make their own with **Create a Behavior** | Not available. Custom behaviors don't run. |
 | Students edit functions and behaviors in a pop-up (**Use modal function editor**) | Students edit functions on the workspace. The setting does nothing. |
-| **Make invisible to users** hides a function that runs in the background | The program stops with "… is not defined". Lock and collapse the function instead. |
+| **Make invisible to users** hides a function that runs in the background | Not in the menu. A hidden function stops the program with "… is not defined". Lock and collapse the function instead. |
+| Solution, required and recommended block editors | Not supported. Required and recommended blocks are never read. There's an exemplar page instead (not yet tested). See [Editors and right-click menu](editors-and-menu.md). |
+| **Set limit** and **Lock to parent block** in the right-click menu | Not available. |
 
 <details class="info" markdown>
 <summary>Sources</summary>
