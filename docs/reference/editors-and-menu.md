@@ -46,15 +46,15 @@ The old solution editor doesn't exist. Sprite Lab 2 has an exemplar page instead
 
 In toolbox mode the menu has only **Copy**, **Delete Block**, **Duplicate**, **Make Immovable to Users**, **Make Uneditable to Users** and **Override block id**.
 
-### Disable Block <span class="status tested">Tested</span> { #disable-block }
+### Disable Block
 
-A disabled block doesn't run. **Every block under it in the same stack stops running too.** Students see the blocks a little faded. Their menu has only **Copy**, so they can't turn the block back on.
+<span class="status tested">Tested</span> A disabled block doesn't run. **Every block under it in the same stack stops running too.** Students see the blocks a little faded. Their menu has only **Copy**, so they can't turn the block back on.
 
 Students can't easily tell that the blocks are off. If students shouldn't run a block, leave it out of the starter code.
 
-### Disable Next Connection <span class="status tested">Tested</span> { #disable-next-connection }
+### Disable Next Connection
 
-This option shows only on function calls. The call gets a flat bottom, so nothing can snap under it. When a student drops a block under the call, the block joins the stack above the call instead. Students can still move the call. Their menu has no option to undo it.
+<span class="status tested">Tested</span> This option shows only on function calls. The call gets a flat bottom, so nothing can snap under it. When a student drops a block under the call, the block joins the stack above the call instead. Students can still move the call. Their menu has no option to undo it.
 
 Use it when a function call must be the last block in its stack.
 
