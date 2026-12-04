@@ -17,7 +17,7 @@ What the rest of the edit page does in Sprite Lab 2: the instructions settings, 
 | **Pre-initialized Blockly Variables** | Does nothing. No variables are added. | <span class="status tested">Tested</span> |
 | **Min workspace height**, **Ideal block number**, **Goal Override Object** | Do nothing. | <span class="status tested">Tested</span> |
 | **Skin** | Leave it as `gamelab`. | <span class="status unverified">Not yet tested</span> |
-| **Video** (video key, **Never autoplay video**) | Unknown. Sprite Lab 2's code doesn't read the video key, and testing needs a saved change. | <span class="status unverified">Not yet tested</span> |
+| **Video** (video key, **Never autoplay video**) | Does nothing. No video plays or shows, with or without **Never autoplay video**. See [Video](#video). | <span class="status tested">Tested</span> |
 | **Controls buttons**, **Don't show Pause Button** | Do nothing. A running program shows only **Stop** and **Restart game**. | <span class="status tested">Tested</span> |
 | **Animations** section | Does nothing. See [Animations](#animations). | <span class="status tested">Tested</span> |
 | **Preload asset list** | Does nothing. | <span class="status tested">Tested</span> |
@@ -40,7 +40,13 @@ Block XML (`<xml><block type="…"></block></xml>`), which old Sprite Lab drew a
 
 <span class="status tested">Tested</span> on the level page, 2026-12-03
 
-Text in **Teacher Only Markdown** didn't show on the level page, even when signed in as a teacher. The instructions panel has no teacher tab. <span class="status unverified">Not yet tested</span>: a level inside a lesson. Until that's checked, put teacher notes in the lesson plan.
+Text in **Teacher Only Markdown** didn't show on the level page, even when signed in as a teacher, before or after saving it. The instructions panel has no teacher tab. <span class="status unverified">Not yet tested</span>: a level inside a lesson. Until that's checked, put teacher notes in the lesson plan.
+
+## Video
+
+<span class="status tested">Tested</span> 2026-12-03
+
+In older labs, the **Video** setting plays a video when the level opens, or shows it under the workspace when **Never autoplay video** is ticked. In Sprite Lab 2 neither happens: the level opens with no video and no video button. To show students a video, use a video level before the Sprite Lab 2 level, or link to the video in the instructions.
 
 ## Share and Remix buttons
 
@@ -67,12 +73,13 @@ The **Animations** section is for old Sprite Lab's costumes. None of its setting
 <details class="info" markdown>
 <summary>How it was tested</summary>
 
-- Level 105336, in the student view. Each setting was added to the level in the browser and never saved. Then: **Start Over**, Run.
+- Level 105336, in the student view. Each setting was added to the level in the browser and never saved, except Video and Teacher Only Markdown (below). Then: **Start Over**, Run.
 - Instructions: Long Instructions with a heading, a picture, bold and red HTML text, and a block in XML. The picture, bold and red text showed; the block didn't. Short Instructions, Important, an Instructions Icon and Teacher Only Markdown were added at the same time. None showed, and the left side of the panel still had only **Instructions**.
 - Share and Remix: ticked, both buttons went away; unticked, both came back.
 - Submittable: **Finish** became a grey **Submit Work** with the tip. It wasn't clicked.
 - Embed, if/else, mini toolbox, variables (`score,lives`), min workspace height (2000), ideal block number, control buttons (all four arrows) and Pause: after **Start Over**, the workspace, the **if** block, the variable list and the buttons while running were the same as before.
 - Animations: default sprites off, a starting animation JSON with one costume, Hide Animation Tab off and Start in Animation Tab on. After **Start Over**, the level opened on the **Code** tab and the Images list had only the level's own image. On 105336, **Hide the Animation Tab** is ticked and students still see the Images tab.
+- Video and Teacher Only Markdown: saved on 105336 with a real video and a line of teacher text, then the level was opened as a teacher. Both reached the lab, but no video played or showed and no teacher text appeared. Then **Never autoplay video** was ticked and saved: still no video. All three were cleared and saved again after the test.
 - The lab's code: Sprite Lab 2 runs student code with its own settings (helper libraries, pool blocks and no control buttons), so the old Sprite Lab settings never reach it. The text-to-speech overrides and the preload list aren't read anywhere in the lab.
 
 </details>
