@@ -110,7 +110,7 @@ library.commands.askAI = (promptText, variableName, setterCallback) => {
 
 // --- one-step ask: [sprite] say AI answer to [ ] ------------------------------
 // No variable and no "when answered" event. One call at a time per block, like
-// askAi()'s one-per-variable rule. Uses the same say path as gamelab_spriteSay.
+// askAi()'s one-per-variable rule. Shows the answer for 8 seconds, like gamelab_spriteSayTime.
 const sayPending = new Set();
 library.commands.sayAiAnswer = (spriteArg, promptText) => {
   const key = JSON.stringify(spriteArg);
@@ -123,7 +123,7 @@ library.commands.sayAiAnswer = (spriteArg, promptText) => {
       text => {
         if (!isCurrentRun()) return;
         remember(question, text);
-        sayForSprite(spriteArg, text); // engineering: the gamelab_spriteSay runtime call
+        sayForSprite(spriteArg, text, 8); // engineering: the gamelab_spriteSayTime runtime call
       },
       error => {
         if (isCurrentRun()) getStore().dispatch(askAiFailed(askAiErrorMessage(error)));
