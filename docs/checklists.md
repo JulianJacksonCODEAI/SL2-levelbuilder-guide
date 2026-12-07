@@ -6,12 +6,14 @@ Sprite Lab 2 checks student progress with a checklist. It replaces the JavaScrip
 
 The edit page still shows the progress and code fields from old Sprite Lab. Only some of them do anything.
 
-| Edit page field | In Sprite Lab 2 | Status |
-|---|---|---|
-| **Additional properties (JSON)**: `objectives` | Works. The checklist on this page is the only way to check student progress. | <span class="status tested">Tested</span> |
-| **Helper Libraries** | Works. Libraries load, and `zGameDev` turns on platform physics. Keep **NativeSpriteLab** selected. See [Helper libraries](reference/helper-libraries.md). | <span class="status tested">Tested</span> |
-| **Validation** (JavaScript box) | Ignored. Code in the box never runs. | <span class="status tested">Tested</span> |
-| Feedback strings | Never show. They came from validation code, which doesn't run. | <span class="status tested">Tested</span> |
+Every row was tested unless it's marked otherwise.
+
+| Edit page field | In Sprite Lab 2 |
+|---|---|
+| **Additional properties (JSON)**: `objectives` | Works. The checklist on this page is the only way to check student progress. |
+| **Helper Libraries** | Works. Libraries load, and `zGameDev` turns on platform physics. Keep **NativeSpriteLab** selected. See [Helper libraries](reference/helper-libraries.md). |
+| **Validation** (JavaScript box) | Ignored. Code in the box never runs. |
+| **Feedback strings** | Never show. They came from validation code, which doesn't run. |
 
 ## Add a checklist
 

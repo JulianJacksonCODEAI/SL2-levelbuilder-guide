@@ -1,19 +1,21 @@
-# Level types
+# Callouts, hints and templates
 
-What the edit page's level type sections do in Sprite Lab 2: callouts, hints, templates, predict levels, bubble choice, example solutions, and making a level from a project. The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-Levelbuilders) describes these for older labs. Tested 2026-12-03 as a student: Run, then **Start Over** and Run again.
+What the edit page's level type sections do in Sprite Lab 2: callouts, hints, templates, predict levels, bubble choice, example solutions, and making a level from a project. The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-Levelbuilders) describes these for older labs.
 
 ## What works in Sprite Lab 2
 
-| Edit page section | In Sprite Lab 2 | Status |
-|---|---|---|
-| **Additional properties (JSON)**: `callouts` | Works. Shows an arrow at a tab, the scene menu or **Finish**. See [Callouts](#callouts). | <span class="status tested">Tested</span> |
-| **Callouts** | Does nothing. Use the `callouts` key instead. | <span class="status tested">Tested</span> |
-| **Authored Hints** | Does nothing. Students see no hint. | <span class="status tested">Tested</span> |
-| **Special Level Types**: **Project Template Level Name** | The level starts from the template level's start code. See [Templates](#templates). | <span class="status tested">Tested</span> in part |
-| **Special Level Types**: **Contained Level Names** (predict levels) | Unknown. | <span class="status unverified">Not yet tested</span> |
-| **Bubble Choice & Lesson Extras** | Unknown. | <span class="status unverified">Not yet tested</span> |
-| **Example Solutions** | Unknown. Its help text points to old Sprite Lab. | <span class="status unverified">Not yet tested</span> |
-| Level from a project | No tool. Copy scenes into start mode with the console. See [Level from a project](#level-from-a-project). | <span class="status tested">Tested</span> |
+Every row was tested unless it's marked otherwise.
+
+| Edit page section | In Sprite Lab 2 |
+|---|---|
+| **Additional properties (JSON)**: `callouts` | Works. Shows an arrow at a tab, the scene menu or **Finish**. See [Callouts](#callouts). |
+| **Callouts** | Does nothing. Use the `callouts` key instead. |
+| **Authored Hints** | Does nothing. Students see no hint. |
+| **Special Level Types**: **Project Template Level Name** | The level starts from the template level's start code. See [Templates](#templates). <span class="status partial">Tested in part</span> |
+| **Special Level Types**: **Contained Level Names** (predict levels) | Unknown. <span class="status unverified">Not yet tested</span> |
+| **Bubble Choice & Lesson Extras** | Unknown. <span class="status unverified">Not yet tested</span> |
+| **Example Solutions** | Unknown. Its help text points to old Sprite Lab. <span class="status unverified">Not yet tested</span> |
+| **Level from a project** | No tool. Copy scenes into start mode with the console. See [Level from a project](#level-from-a-project). |
 
 ## Callouts
 
@@ -60,7 +62,7 @@ The **Authored Hints** section does nothing in Sprite Lab 2. A level with a hint
 
 ## Templates
 
-<span class="status tested">Tested</span> in part, 2026-12-03
+<span class="status partial">Tested in part</span> 2026-12-03
 
 A template level holds starter code that several levels share. On each level that uses it, type the template level's name in **Project Template Level Name** (in **Special Level Types**) and save. The template should be a Sprite Lab 2 level with the same **Level Subtype**. The edit page warns that different subtypes can cause problems.
 
@@ -110,6 +112,7 @@ Sprite Lab 2 has no tool that turns a project into a level. Build the starter co
 <details class="info" markdown>
 <summary>How it was tested</summary>
 
+- Tested 2026-12-03 as a student: Run, then **Start Over** and Run again.
 - Level 105336, in the student view. Each setting was added to the level in the browser for one test and never saved. Then: **Start Over**, Run, **Start Over**, Run.
 - Callouts: `images-tab` with `tabNot`, then `scene-menu` and `continue-button` with a one-item `play` checklist, then `scene-option` with a `scene-menu` fallback. The arrow moved as the table above says. After **Run**, a `play` item stays done, so the arrow stayed at **Finish** after **Start Over**.
 - Old callouts and hints: a callout with a `#triggercallout=` link in the instructions, and one authored hint. Clicking the link showed nothing. No hint showed.

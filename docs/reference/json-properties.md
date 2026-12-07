@@ -71,7 +71,7 @@ Example `image_role_defaults` value:
 | Key | What it does |
 |---|---|
 | <code id="freeplay_intro">freeplay_intro</code> | Turns the free-play intro on or off. |
-| <code id="callouts">callouts</code> | Arrows that point at a tab, the scene menu or **Finish** while conditions hold. See [Level types](level-types.md#callouts). <span class="status tested">Tested</span> |
+| <code id="callouts">callouts</code> | Arrows that point at a tab, the scene menu or **Finish** while conditions hold. See [Callouts](level-types.md#callouts). <span class="status tested">Tested</span> |
 | <code id="no_project">no_project</code> | Not confirmed. |
 
 </div>

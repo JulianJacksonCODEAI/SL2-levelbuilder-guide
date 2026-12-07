@@ -1,6 +1,6 @@
 # Editors and right-click menu <span class="status tested">Tested</span>
 
-Which editor pages work in Sprite Lab 2, and what each right-click option does. Old Sprite Lab had more editors and options. The [Level Builder wiki page](https://github.com/code-dot-org/code-dot-org/wiki/%5BLevelbuilder%5D-Navigating-the-Blockly-Workspace-Editors) describes those. Tested 2026-12-03 in start mode and as a student: Run, then **Start Over** and Run again.
+Which editor pages work in Sprite Lab 2, and what each right-click option does. Old Sprite Lab had more editors and options. The [Level Builder wiki page](https://github.com/code-dot-org/code-dot-org/wiki/%5BLevelbuilder%5D-Navigating-the-Blockly-Workspace-Editors) describes those.
 
 ## Editor pages
 
@@ -75,6 +75,7 @@ With **Make ALL Blocks Undeletable**, students had no **Delete** on any block. T
 <details class="info" markdown>
 <summary>How it was tested</summary>
 
+- Tested 2026-12-03 in start mode and as a student: Run, then **Start Over** and Run again.
 - Level 105336, in a new scene that was never saved to the level. The scene was built in start mode with the right-click menu, then loaded into the student view with **Start Over**.
 - **Disable Block**: a function set the background green, then blue (disabled), then yellow. Start mode and the student view both ended green, before and after **Start Over**.
 - **Disable Next Connection**: a block dropped under the call joined the stack above it, two times out of two.

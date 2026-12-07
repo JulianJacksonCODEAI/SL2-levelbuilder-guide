@@ -1,26 +1,34 @@
-# Other edit page settings
+# Instructions, video and other settings
 
-What the rest of the edit page does in Sprite Lab 2: the instructions settings, teacher-only text, the Blockly options, video, submitting, control buttons, animations, preloading and sharing. Most of these were made for older labs, and many do nothing here. Tested 2026-12-03 as a student: Run, then **Start Over** and Run again.
+What the rest of the edit page does in Sprite Lab 2: the instructions settings, teacher-only text, the Blockly options, video, submitting, control buttons, animations, preloading and sharing. Most of these were made for older labs, and many do nothing here.
 
 ## What works in Sprite Lab 2
 
-| Edit page setting | In Sprite Lab 2 | Status |
-|---|---|---|
-| **Long Instructions** | Shows Markdown, HTML and pictures. Block XML shows nothing. See [Instructions](#instructions). | <span class="status tested">Tested</span> |
-| **Short Instructions**, **Mark Instructions as Important**, **Instructions Icon**, **Text to speech overrides** | Do nothing. | <span class="status tested">Tested</span> |
-| **Teacher Only Markdown** | Not shown on the level page, even to a teacher. See [Teacher Only Markdown](#teacher-only-markdown). | <span class="status tested">Tested</span> in part |
-| **Hide Share and Remix buttons in header** | Works. See [Share and Remix buttons](#share-and-remix-buttons). | <span class="status tested">Tested</span> |
-| **Submittable** | Works. **Finish** becomes **Submit Work**. See [Submit Work](#submit-work). | <span class="status tested">Tested</span> in part |
-| **Embed** | Does nothing. Students still see the workspace. | <span class="status tested">Tested</span> |
-| **Don't let users mutate (add or remove) branches to if/else blocks** | Does nothing. The **if** block keeps its **+** button. | <span class="status tested">Tested</span> |
-| **Enable mini toolbox for event blocks** | Does nothing. | <span class="status tested">Tested</span> |
-| **Pre-initialized Blockly Variables** | Does nothing. No variables are added. | <span class="status tested">Tested</span> |
-| **Min workspace height**, **Ideal block number**, **Goal Override Object** | Do nothing. | <span class="status tested">Tested</span> |
-| **Skin** | Leave it as `gamelab`. | <span class="status unverified">Not yet tested</span> |
-| **Video** (video key, **Never autoplay video**) | Does nothing. No video plays or shows, with or without **Never autoplay video**. See [Video](#video). | <span class="status tested">Tested</span> |
-| **Controls buttons**, **Don't show Pause Button** | Do nothing. A running program shows only **Stop** and **Restart game**. | <span class="status tested">Tested</span> |
-| **Animations** section | Does nothing. See [Animations](#animations). | <span class="status tested">Tested</span> |
-| **Preload asset list** | Does nothing. | <span class="status tested">Tested</span> |
+Every row was tested unless it's marked otherwise.
+
+| Edit page setting | In Sprite Lab 2 |
+|---|---|
+| **Long Instructions** | Shows Markdown, HTML and pictures. Block XML shows nothing. See [Instructions](#instructions). |
+| **Short Instructions** | Does nothing. See [Instructions](#instructions). |
+| **Mark Instructions as Important** | Does nothing. See [Instructions](#instructions). |
+| **Instructions Icon** | Does nothing. See [Instructions](#instructions). |
+| **Text to speech overrides** | Does nothing. See [Instructions](#instructions). |
+| **Teacher Only Markdown** | Not shown on the level page, even to a teacher. See [Teacher Only Markdown](#teacher-only-markdown). <span class="status partial">Tested in part</span> |
+| **Hide Share and Remix buttons in header** | Works. See [Share and Remix buttons](#share-and-remix-buttons). |
+| **Submittable** | Works. **Finish** becomes **Submit Work**. See [Submit Work](#submit-work). <span class="status partial">Tested in part</span> |
+| **Embed** | Does nothing. Students still see the workspace. |
+| **Don't let users mutate (add or remove) branches to if/else blocks** | Does nothing. The **if** block keeps its **+** button. |
+| **Enable mini toolbox for event blocks** | Does nothing. |
+| **Pre-initialized Blockly Variables** | Does nothing. No variables are added. |
+| **Min workspace height** | Does nothing. |
+| **Ideal block number** | Does nothing. |
+| **Goal Override Object** | Does nothing. |
+| **Skin** | Leave it as `gamelab`. <span class="status unverified">Not yet tested</span> |
+| **Video** (video key, **Never autoplay video**) | Does nothing. No video plays or shows, with or without **Never autoplay video**. See [Video](#video). |
+| **Controls buttons** | Does nothing. A running program shows only **Stop** and **Restart game**. |
+| **Don't show Pause Button** | Does nothing. There's no Pause button to hide. |
+| **Animations** section | Does nothing. See [Animations](#animations). |
+| **Preload asset list** | Does nothing. |
 
 ## Instructions
 
@@ -38,7 +46,7 @@ Block XML (`<xml><block type="…"></block></xml>`), which old Sprite Lab drew a
 
 ## Teacher Only Markdown
 
-<span class="status tested">Tested</span> on the level page, 2026-12-03
+<span class="status partial">Tested in part</span> on the level page, 2026-12-03
 
 Text in **Teacher Only Markdown** didn't show on the level page, even when signed in as a teacher, before or after saving it. The instructions panel has no teacher tab. <span class="status unverified">Not yet tested</span>: a level inside a lesson. Until that's checked, put teacher notes in the lesson plan.
 
@@ -56,7 +64,7 @@ With **Hide Share and Remix buttons in header** unticked, students see **Share**
 
 ## Submit Work
 
-<span class="status tested">Tested</span> in part, 2026-12-03
+<span class="status partial">Tested in part</span> 2026-12-03
 
 With **Submittable** ticked, the **Finish** button becomes **Submit Work**. It stays grey, with the tip "To submit, edit and run your code", until the student changes the code and runs it. <span class="status unverified">Not yet tested</span>: what happens after a student clicks it. The lab's code changes the button to **Unsubmit**, so students can take a submission back.
 
@@ -73,6 +81,7 @@ The **Animations** section is for old Sprite Lab's costumes. None of its setting
 <details class="info" markdown>
 <summary>How it was tested</summary>
 
+- Tested 2026-12-03 as a student: Run, then **Start Over** and Run again.
 - Level 105336, in the student view. Each setting was added to the level in the browser and never saved, except Video and Teacher Only Markdown (below). Then: **Start Over**, Run.
 - Instructions: Long Instructions with a heading, a picture, bold and red HTML text, and a block in XML. The picture, bold and red text showed; the block didn't. Short Instructions, Important, an Instructions Icon and Teacher Only Markdown were added at the same time. None showed, and the left side of the panel still had only **Instructions**.
 - Share and Remix: ticked, both buttons went away; unticked, both came back.

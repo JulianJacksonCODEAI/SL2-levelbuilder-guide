@@ -296,6 +296,67 @@
 [data-md-color-scheme="slate"] .md-typeset .status.unverified {
   color: #F5C9A3;
 }
+/* Tested in part: outlined in the tested green, so it never reads as a full pass */
+.md-typeset .status.partial {
+  background: transparent;
+  color: #13573A;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+[data-md-color-scheme="slate"] .md-typeset .status.partial {
+  color: #9FDDBB;
+}
+
+/* Phones: plain tables become one card per row (labels added by table-cards.js) */
+@media screen and (max-width: 600px) {
+  .md-typeset__scrollwrap:has(table[data-cards]),
+  .md-typeset__table:has(table[data-cards]) {
+    display: block;
+    overflow: visible;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .md-typeset table[data-cards] {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .md-typeset table[data-cards] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .md-typeset table[data-cards] tbody,
+  .md-typeset table[data-cards] tr,
+  .md-typeset table[data-cards] td {
+    display: block;
+  }
+  .md-typeset table[data-cards] tr {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--md-typeset-table-color);
+    border-radius: 0.4rem;
+  }
+  .md-typeset table[data-cards] td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+  .md-typeset table[data-cards] td:first-child {
+    font-weight: 700;
+    padding-bottom: 0.35rem;
+  }
+  .md-typeset table[data-cards] td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--md-default-fg-color--light);
+  }
+}
 
 /* Show only the block picture that matches the color scheme */
 [data-md-color-scheme="default"] img[src$="#only-dark"],

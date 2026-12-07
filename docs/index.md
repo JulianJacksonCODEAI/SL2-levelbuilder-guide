@@ -21,6 +21,7 @@ Most pages were tried in Level Builder on **2026-11-24**. Pages tested later, su
 - New to Sprite Lab 2? Read **[Make a level](make-a-level.md)**, then **[Level modes](level-modes.md)**.
 - Setting up what students start with? Go to **[Starter code and toolbox](starter-code-and-toolbox.md)**.
 - Checking student progress? Sprite Lab 2 uses **[Checklists](checklists.md)** instead of the old JavaScript validation.
+- Wondering what an edit page setting does? Look it up in **[Find a setting](reference/find-a-setting.md)**.
 - Using the AI blocks? See **[AI blocks](reference/ai-blocks.md)** for what they return when things go wrong.
 
 ## Questions
