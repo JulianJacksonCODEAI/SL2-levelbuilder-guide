@@ -13,20 +13,23 @@ Every edit page setting this guide covers, A to Z. Each row says whether it does
 | **Bubble Choice & Lesson Extras** | <span class="status unverified">Not yet tested</span> | [Bubble choice](level-types.md#bubble-choice) |
 | **Callouts** section | Does nothing. Use the `callouts` key. | [Callouts](level-types.md#callouts) |
 | **Contained Level Names** (predict levels) | <span class="status unverified">Not yet tested</span> | [Predict levels](level-types.md#predict-levels) |
-| **Controls buttons**, **Don't show Pause Button** | Do nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
+| **Controls buttons** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Don't let users mutate (add or remove) branches to if/else blocks** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
+| **Don't show Pause Button** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Embed** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Enable mini toolbox for event blocks** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Enable param editing in function blocks** | Does nothing. | [Function settings](functions-and-behaviors.md#function-settings-on-the-edit-page) |
 | **Example Solutions** | <span class="status unverified">Not yet tested</span> | [Example solutions](level-types.md#example-solutions) |
 | **Feedback strings** | Never show. | [Checklists](../checklists.md#what-works-in-sprite-lab-2) |
+| **Goal Override Object** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Helper Libraries** | Works. Keep **NativeSpriteLab** selected. | [Helper libraries](helper-libraries.md) |
 | **Hide Share and Remix buttons in header** | Works. | [Share and Remix buttons](edit-page-settings.md#share-and-remix-buttons) |
+| **Ideal block number** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Instructions Icon** | Does nothing. | [Instructions](edit-page-settings.md#instructions) |
 | **Long Instructions** | Works. Markdown, HTML and pictures. | [Instructions](edit-page-settings.md#instructions) |
 | **Make shared functions and behaviors available** | Does nothing. | [Function settings](functions-and-behaviors.md#function-settings-on-the-edit-page) |
 | **Mark Instructions as Important** | Does nothing. | [Instructions](edit-page-settings.md#instructions) |
-| **Min workspace height**, **Ideal block number**, **Goal Override Object** | Do nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
+| **Min workspace height** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Pre-initialized Blockly Variables** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Preload asset list** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Project Template Level Name** | Works: the level starts from the template's start code. <span class="status partial">Tested in part</span> | [Templates](level-types.md#templates) |

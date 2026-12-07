@@ -1,6 +1,6 @@
 # Functions and behaviors <span class="status tested">Tested</span>
 
-How functions and behaviors work in Sprite Lab 2. Several function settings from old Sprite Lab do nothing here. Tested 2026-12-02 as a student: built, ran, then **Start Over** and ran again.
+How functions and behaviors work in Sprite Lab 2. Several function settings from old Sprite Lab do nothing here.
 
 ## How students make a function
 
@@ -43,3 +43,10 @@ You can't add your own behaviors:
 - There's no **Create a Behavior** button.
 - A behavior definition pasted into the starter code is hidden from students and never runs. **sprite begins** with that behavior does nothing, and there's no error.
 - The **Auto-populated Category** block offers only Functions and Variables, not Behaviors.
+
+<details class="info" markdown>
+<summary>How it was tested</summary>
+
+- Tested 2026-12-02 as a student: built, ran, then **Start Over** and ran again.
+
+</details>
