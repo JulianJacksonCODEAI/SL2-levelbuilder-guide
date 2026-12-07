@@ -19,7 +19,7 @@ Every edit page setting this guide covers, A to Z. Each row says whether it does
 | **Embed** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Enable mini toolbox for event blocks** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Enable param editing in function blocks** | Does nothing. | [Function settings](functions-and-behaviors.md#function-settings-on-the-edit-page) |
-| **Example Solutions** | <span class="status unverified">Not yet tested</span> | [Example solutions](level-types.md#example-solutions) |
+| **Example Solutions** | <span class="status no">Doesn't work right now</span> | [Example solutions](level-types.md#example-solutions) |
 | **Feedback strings** | Never show. | [Checklists](../checklists.md#what-works-in-sprite-lab-2) |
 | **Goal Override Object** | Does nothing. | [All settings](edit-page-settings.md#what-works-in-sprite-lab-2) |
 | **Helper Libraries** | Works. Keep **NativeSpriteLab** selected. | [Helper libraries](helper-libraries.md) |
