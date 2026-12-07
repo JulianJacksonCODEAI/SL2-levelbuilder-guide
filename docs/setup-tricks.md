@@ -32,4 +32,4 @@ Each scene has its own **when run** and its own functions. Every scene that need
 | For Variables and Functions, use the Auto-populated Category block on its own. | <span class="status tested">Tested</span> |
 | In the JSON box, each key replaces its whole value. To change one item, copy the whole value, edit it and paste it back. `null`, empty or `false` removes the key. | <span class="status tested">Tested</span> |
 | After a console change, wait a few seconds before you click **Save**, then reload to check. | <span class="status unverified">Not yet tested</span> |
-| Exemplar code doesn't save on Sprite Lab 2 levels. Keep the exemplar in a cloned level. | <span class="status unverified">Not yet tested</span> |
+| Exemplars don't work on Sprite Lab 2 levels right now (reported 2026-12-07). Keep the exemplar in a cloned level. | <span class="status no">Doesn't work right now</span> |

@@ -10,7 +10,7 @@ Only two `/edit_blocks/` pages open an editor. Each shows a yellow bar and a **S
 |---|---|---|
 | Start | `/levels/{level ID}/edit_blocks/start_sources` | Works. The bar says "You are editing start sources." See [Starter code and toolbox](../starter-code-and-toolbox.md). |
 | Toolbox | `/levels/{level ID}/edit_blocks/toolbox_blocks` | Works. The bar says "You are editing toolbox blocks." |
-| Exemplar | `/levels/{level ID}/edit_exemplar` | Opens an editor. The bar says "You are editing exemplar sources." <span class="status unverified">Not yet tested</span> |
+| Exemplar | `/levels/{level ID}/edit_exemplar` | Opens an editor. The bar says "You are editing exemplar sources." <span class="status no">Doesn't work right now</span> (reported 2026-12-07) |
 | Start blocks | `/levels/{level ID}/edit_blocks/start_blocks` | No editor. Opens your own copy of the level. |
 | Solution | `/levels/{level ID}/edit_blocks/solution_blocks` | No editor. Opens your own copy of the level. |
 | Required | `/levels/{level ID}/edit_blocks/required_blocks` | No editor. Opens your own copy of the level. |
@@ -30,7 +30,7 @@ To tell students which blocks to use, say so in the instructions or a [checklist
 
 ### Solution and exemplar
 
-The old solution editor doesn't exist. Sprite Lab 2 has an exemplar page instead, at `/levels/{level ID}/edit_exemplar`. It opens the level with a **Save** button. <span class="status unverified">Not yet tested</span>: saving an exemplar, and how teachers see it. The edit page's **Example Solutions** box is for old Sprite Lab projects (see [Level types](level-types.md#example-solutions)).
+The old solution editor doesn't exist. Sprite Lab 2 has an exemplar page instead, at `/levels/{level ID}/edit_exemplar`. It opens the level with a **Save** button. <span class="status no">Doesn't work right now</span> (reported 2026-12-07). The edit page's **Example Solutions** box is for old Sprite Lab projects (see [Level types](level-types.md#example-solutions)).
 
 ## Right-click a block (start mode)
 

@@ -17,6 +17,7 @@ Each block's status and known issues are on [Blocks](blocks.md). This page cover
 | Custom behaviors don't run. **sprite begins** with a behavior you defined does nothing, and there's no error. Only the three built-in behaviors work. See [Functions and behaviors](functions-and-behaviors.md#behaviors). Tested 2026-12-02. | <span class="status tested">Tested</span> |
 | **Authored Hints** and the edit page's **Callouts** section do nothing. Students see no hint and no pop-up. Use the instructions, a checklist and the `callouts` JSON key. See [Callouts, hints and templates](level-types.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
 | Most other old edit page settings do nothing: Short Instructions, Instructions Icon, Teacher Only Markdown (on the level page), Video, Embed, control buttons, Pause, the **Animations** section and more. **Hide Share and Remix buttons** and **Submittable** work. See [Other edit page settings](edit-page-settings.md). Tested 2026-12-03. | <span class="status tested">Tested</span> |
+| Example solutions and exemplars don't work right now, including the exemplar page (`/levels/{level ID}/edit_exemplar`). Keep an example solution in a cloned level. See [Example solutions](level-types.md#example-solutions). Reported 2026-12-07. | <span class="status no">Doesn't work right now</span> |
 
 ## What changed from old Sprite Lab
 
@@ -38,7 +39,7 @@ The [Level Builder wiki](https://github.com/code-dot-org/code-dot-org/wiki/For-L
 | Shared behaviors, and students can make their own with **Create a Behavior** | Not available. Custom behaviors don't run. |
 | Students edit functions and behaviors in a pop-up (**Use modal function editor**) | Students edit functions on the workspace. The setting does nothing. |
 | **Make invisible to users** hides a function that runs in the background | Not in the menu. A hidden function stops the program with "… is not defined". Lock and collapse the function instead. |
-| Solution, required and recommended block editors | Not supported. Required and recommended blocks are never read. There's an exemplar page instead (not yet tested). See [Editors and right-click menu](editors-and-menu.md). |
+| Solution, required and recommended block editors | Not supported. Required and recommended blocks are never read. There's an exemplar page instead, but it doesn't work right now (reported 2026-12-07). See [Editors and right-click menu](editors-and-menu.md). |
 | **Set limit** and **Lock to parent block** in the right-click menu | Not available. |
 | Authored hints behind a light bulb | Not shown. Put help in the instructions or a checklist. |
 | Pop-up callouts started by `#triggercallout=` links | Not shown. Use arrows from the [`callouts` key](level-types.md#callouts). |

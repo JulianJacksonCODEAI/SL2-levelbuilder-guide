@@ -14,7 +14,7 @@ Every row was tested unless it's marked otherwise.
 | **Special Level Types**: **Project Template Level Name** | The level starts from the template level's start code. See [Templates](#templates). <span class="status partial">Tested in part</span> |
 | **Special Level Types**: **Contained Level Names** (predict levels) | Unknown. <span class="status unverified">Not yet tested</span> |
 | **Bubble Choice & Lesson Extras** | Unknown. <span class="status unverified">Not yet tested</span> |
-| **Example Solutions** | Unknown. Its help text points to old Sprite Lab. <span class="status unverified">Not yet tested</span> |
+| **Example Solutions** | Example solutions and exemplars don't work right now (reported 2026-12-07). Its help text points to old Sprite Lab. See [Example solutions](#example-solutions). <span class="status no">Doesn't work right now</span> |
 | **Level from a project** | No tool. Copy scenes into start mode with the console. See [Level from a project](#level-from-a-project). |
 
 ## Callouts
@@ -99,9 +99,9 @@ The parent level lists its choices by level name. See the [wiki page](https://gi
 
 ## Example solutions
 
-<span class="status unverified">Not yet tested</span>
+<span class="status no">Doesn't work right now</span> (reported 2026-12-07)
 
-Testing needs the level in a lesson and a teacher account. The **Example Solutions** box asks for a project from `studio.code.org/projects/spritelab`, which is old Sprite Lab. In the lab's code, Sprite Lab 2 shows teachers an exemplar link instead, when the level is in a lesson and has an exemplar saved. See [Solution and exemplar](editors-and-menu.md#solution-and-exemplar).
+Example solutions and exemplars don't work in Sprite Lab 2 right now, so keep an example solution in a cloned level instead. The **Example Solutions** box asks for a project from `studio.code.org/projects/spritelab`, which is old Sprite Lab. In the lab's code, Sprite Lab 2 shows teachers an exemplar link instead, when the level is in a lesson and has an exemplar saved. See [Solution and exemplar](editors-and-menu.md#solution-and-exemplar).
 
 ## Level from a project
 
