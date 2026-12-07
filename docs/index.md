@@ -26,4 +26,4 @@ Most pages were tried in Level Builder on **2026-11-24**. Pages tested later, su
 
 ## Questions
 
-For anything this guide does not cover, ask the Student Learning team.
+For anything this guide does not cover, ask the Student Learning team. The AI Studio guide covers AI Studio decision tree levels and datasets: [AI Studio Level Builder Guide](https://julianjacksoncodeai.github.io/AIStudio-levelbuilder-guide/).
