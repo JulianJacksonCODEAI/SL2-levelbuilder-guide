@@ -4,6 +4,8 @@ How to build Sprite Lab 2 (Lab2) levels in Code.org Level Builder.
 
 Live site: https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/
 
+Sister site: [AI Studio Level Builder Guide](https://julianjacksoncodeai.github.io/AIStudio-levelbuilder-guide/). Both use the same setup, checks and status labels.
+
 ## Edit a page
 
 Pages are Markdown files in `docs/`. The sidebar order is set in `zensical.toml` (`nav`).
