@@ -6,8 +6,8 @@ edit_uri = "edit/main/docs/"
 repo_url = "https://github.com/JulianJacksonCODEAI/SL2-levelbuilder-guide"
 repo_name = "SL2-levelbuilder-guide"
 # Change the ?v= date whenever extra.css or block-filter.js changes, so browsers fetch the new copy.
-extra_css = ["stylesheets/extra.css?v=2026-11-26.2"]
-extra_javascript = ["javascripts/block-filter.js?v=2026-11-26.2"]
+extra_css = ["stylesheets/extra.css?v=2026-12-07.1"]
+extra_javascript = ["javascripts/block-filter.js?v=2026-11-26.2", "javascripts/table-cards.js?v=2026-12-07.1"]
 nav = [
   { "Home" = "index.md" },
   { "How-to" = [
@@ -21,17 +21,20 @@ nav = [
     { "Create new blocks" = "create-new-blocks.md" },
     { "Prompt blocks (proposal)" = "prompt-blocks/index.md" },
   ] },
-  { "Reference" = [
+  { "Edit page reference" = [
+    { "Find a setting" = "reference/find-a-setting.md" },
     { "JSON properties" = "reference/json-properties.md" },
     { "Helper libraries" = "reference/helper-libraries.md" },
     { "Functions and behaviors" = "reference/functions-and-behaviors.md" },
-    { "Editors and right-click menu" = "reference/editors-and-menu.md" },
-    { "Level types" = "reference/level-types.md" },
-    { "Other edit page settings" = "reference/edit-page-settings.md" },
-    { "Console recipes" = "reference/console-recipes.md" },
+    { "Callouts, hints and templates" = "reference/level-types.md" },
+    { "Instructions, video and other settings" = "reference/edit-page-settings.md" },
+  ] },
+  { "Blocks and code reference" = [
     { "Blocks" = "reference/blocks.md" },
-    { "Block config" = "reference/block-config.md" },
     { "AI blocks" = "reference/ai-blocks.md" },
+    { "Block config" = "reference/block-config.md" },
+    { "Editors and right-click menu" = "reference/editors-and-menu.md" },
+    { "Console recipes" = "reference/console-recipes.md" },
     { "Limits and changes" = "reference/known-bugs.md" },
   ] },
 ]
