@@ -20,6 +20,9 @@
 !!! warning "Why you need Start Over"
     Once you have opened a level, Sprite Lab 2 loads your saved project instead of the new starter code. Students who already opened the level see their saved project too.
 
+!!! note "Pool blocks are missing from start mode"
+    Start mode shows the lab's default toolbox, not the level's, and leaves out pool blocks, even on a cloned level. Students still get them. To drag them into the starter code, see [Start mode](start-mode.md#use-the-levels-own-toolbox-in-start-mode).
+
 ### Locking blocks <span class="status tested">Tested</span>
 
 Right-click a block and choose **Make Undeletable to Users**, **Make Immovable to Users** or **Make Uneditable to Users**. The change only saves after another edit: drag any block a little, wait about 5 seconds, then click **Save**.

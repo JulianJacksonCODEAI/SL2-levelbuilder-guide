@@ -7,7 +7,7 @@ The **Additional properties (JSON)** box on the edit page holds the Sprite Lab 2
     - `null`, an empty value or `false` removes the key.
     - **Save additional properties** saves the box on its own.
 
-Only `objectives` and `callouts` have been tested <span class="status tested">Tested</span>. Every other key is <span class="status unverified">Not yet tested</span>: its meaning comes from the lab's code, so try it on your own test level first. To link to a key, add `#` and the key to this page's address, for example `json-properties/#block_catalog`.
+Keys marked <span class="status tested">Tested</span> were tried on a test level. Every other key is <span class="status unverified">Not yet tested</span>: its meaning comes from the lab's code, so try it on your own test level first. Several of them (`block_catalog`, `lock_earlier_blocks`, `add_blocks`, `world_start_pattern`) were made for lessons where each level builds on the one before. To link to a key, add `#` and the key to this page's address, for example `json-properties/#block_catalog`.
 
 ## Checklist
 
@@ -38,7 +38,7 @@ Only `objectives` and `callouts` have been tested <span class="status tested">Te
 
 | Key | What it does |
 |---|---|
-| <code id="pinned_scene">pinned_scene</code> | `{id, name, source?}` |
+| <code id="pinned_scene">pinned_scene</code> | `{"id": "scene-2", "name": "Ending"}`. Opens the level on that scene, locks the scene menu and shows **Run** instead of **Run scene**. It must be an object: a plain id such as `"scene-2"` does nothing. If the project has no scene with that id, the level makes one with that name. <span class="status tested">Tested</span> |
 | <code id="extra_scene">extra_scene</code> | `{id, name, source?, worldStartPattern?, worldStartRoles?, editable?}` |
 | <code id="add_blocks">add_blocks</code> | Blocks placed in the pinned scene when the student arrives. |
 | <code id="world_start_pattern">world_start_pattern</code> | One string per grid row. `B` is the newest block image; `S` is the `image_role_defaults` sprite. |
@@ -54,7 +54,7 @@ Only `objectives` and `callouts` have been tested <span class="status tested">Te
 | Key | What it does |
 |---|---|
 | <code id="image_role_defaults">image_role_defaults</code> | Which image role each block dropdown starts on. |
-| <code id="starter_images">starter_images</code> | `[{name, imageType, role?, src, frameSize: {x, y}, pixelGridSize?}]` |
+| <code id="starter_images">starter_images</code> | `[{name, imageType, role?, src, frameSize: {x, y}, pixelGridSize?}]`. Adds the pictures to the student's project the first time they open the level, if the project has no picture with that name. They stay in the project, so later levels see them. `src` is a picture uploaded in start mode (see [Images tab](../image-generator.md)). <span class="status tested">Tested</span> |
 
 </div>
 
@@ -70,7 +70,7 @@ Example `image_role_defaults` value:
 
 | Key | What it does |
 |---|---|
-| <code id="freeplay_intro">freeplay_intro</code> | Turns the free-play intro on or off. |
+| <code id="freeplay_intro">freeplay_intro</code> | `true` opens a "Free play unlocked!" pop-up the first time a student arrives. Its text ("Find new blocks with Discover blocks", "select I'm finished") is written for the end of a tutorial, so check it fits your level. <span class="status tested">Tested</span> 2026-12-09 |
 | <code id="callouts">callouts</code> | Arrows that point at a tab, the scene menu or **Finish** while conditions hold. See [Callouts](level-types.md#callouts). <span class="status tested">Tested</span> |
 | <code id="no_project">no_project</code> | Not confirmed. |
 

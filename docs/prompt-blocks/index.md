@@ -2,14 +2,14 @@
 
 New Sprite Lab 2 blocks for the AI in Your Program unit: prompt layers, memory, a one-step ask, a text check, and a `say` that takes a variable. They come from the "Possible GenAI Prompting Techniques" section of the AI Discoveries Development Playbook board.
 
-All eight run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDSC2Blocks`). They were tested on 2026-12-01 with the real AI, saved in a test level, and shown in a student toolbox. They aren't lab blocks yet: for launch, engineering would still build them into the lab. The same ideas can also be built with today's blocks; see [Works today](#works-today-no-new-blocks).
+All nine run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDSC2Blocks`). They were tested on 2026-12-01 with the real AI, saved in a test level, and shown in a student toolbox. They aren't lab blocks yet: for launch, engineering would still build them into the lab. The same ideas can also be built with today's blocks; see [Works today](#works-today-no-new-blocks).
 
 ## Links
 
 | What | Link |
 |---|---|
 | Playground: drag the blocks and see everything sent to the AI (answers are simulated) | [Open the playground](playground.html) |
-| Pool block code: config and helper code for all eight | [Pool block code](#pool-block-code) |
+| Pool block code: config and helper code for the first eight (clear memory empties the saved messages list) | [Pool block code](#pool-block-code) |
 | Block definitions, in the lab's own format | [spritelab2-prompt-blocks.ts](spritelab2-prompt-blocks.ts) |
 | Runtime sketch for `SpriteLab2Engine.js` (not tested in the lab) | [engine-commands-sketch.js](engine-commands-sketch.js) |
 | Tested in Level Builder. Pool blocks: scenes **Prompt layers (pool)** and **More blocks (pool)**. Today's blocks: **Workaround test** and **Project (workaround)** | Ask the curriculum team for the test level |
@@ -23,6 +23,7 @@ All eight run in Sprite Lab 2 today as Level Builder **pool blocks** (pool `AIDS
 | ![set output format to](../images/blocks/set-output-format-light.png#only-light){ .block loading=lazy }![set output format to](../images/blocks/set-output-format-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_setOutputFormat</code> | Lesson 6, project | `join` for format text |
 | ![add constraint](../images/blocks/add-constraint-light.png#only-light){ .block loading=lazy }![add constraint](../images/blocks/add-constraint-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_addConstraint</code> | Lessons 6 and 10, project | `join` for rules |
 | ![turn on memory: keep last 6 messages](../images/blocks/turn-on-memory-light.png#only-light){ .block loading=lazy }![turn on memory: keep last 6 messages](../images/blocks/turn-on-memory-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_turnOnMemory</code> | Lessons 5 and 10, project hints | a chat-log variable, `join` and re-sending by hand |
+| ![clear memory](../images/blocks/clear-memory-light.png#only-light){ .block loading=lazy }![clear memory](../images/blocks/clear-memory-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_clearMemory</code> | Lessons with memory, project hints | nothing: it empties the saved messages so the next **ask AI** starts a fresh chat. Added and tested 2026-12-02. |
 | ![sprite say AI answer to](../images/blocks/say-ai-answer-light.png#only-light){ .block loading=lazy }![sprite say AI answer to](../images/blocks/say-ai-answer-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_sayAiAnswer</code> | Lessons 1–2, project hints | events and variables in Lessons 1–2 |
 | ![sprite say, with a variable](../images/blocks/sprite-say-value-light.png#only-light){ .block loading=lazy }![sprite say, with a variable](../images/blocks/sprite-say-value-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_spriteSayValue</code> | Lesson 4 onward, project | the "use `say … for … seconds`" teaching tip |
 | ![text contains](../images/blocks/text-contains-light.png#only-light){ .block loading=lazy }![text contains](../images/blocks/text-contains-dark.png#only-dark){ .block loading=lazy }<br><code>AIDSC2Blocks_textContains</code> | Lesson 7, project guesses | nothing: it adds the rule option next to `ask AI with answer choices` |
@@ -36,7 +37,7 @@ Set aside: `add to history` / `include last … messages` (replaced by `turn on 
 ## Use the pool blocks in a level
 
 1. On the level's edit page, add `AIDSC2Blocks` to **Block Pools** (keep GamelabJr). Every block in the pool now loads with the level, and its helper code runs before the program.
-2. **Starter code:** the start mode toolbox doesn't list pool blocks, so place them with the console (see [Create new blocks](../create-new-blocks.md#2-try-it-in-a-level)).
+2. **Starter code:** the start mode toolbox doesn't list pool blocks. Load the level's own toolbox into start mode, or place them with the console. See [Start mode](../start-mode.md#use-the-levels-own-toolbox-in-start-mode).
 3. **Toolbox:** the toolbox editor's flyout doesn't offer them either, but a level's own toolbox shows any pool block the level loads. Add them in toolbox mode with the console and **Save**, then check the order in the student view. Copying a toolbox that already has them is easier.
 4. The lab adds a **Platform** and a **Story** category to every toolbox, and both include plain `say`.
 

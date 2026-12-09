@@ -152,7 +152,7 @@ A true or false block that fits in an `if`, like `[text] contains [ ]`:
     !!Blockly.Blocks['MyPool_myBlock']
     ```
 
-3. The flyout doesn't list a new pool block, so add it with the console:
+3. The flyout doesn't list a new pool block. If the level's toolbox already has the block, run [Use the level's own toolbox in start mode](start-mode.md#use-the-levels-own-toolbox-in-start-mode) and drag it out. Otherwise add it with the console:
 
     ```js title="Console"
     Blockly.serialization.blocks.append({type: 'MyPool_myBlock', x: 300, y: 40},
