@@ -52,6 +52,8 @@ Other right-click options, such as **Disable Next Connection**, are on [Editors 
 !!! warning "Don't make Variables twice"
     A Category block named "Variables" next to an Auto-populated Variables block gives students two Variables categories, and one of them is empty. Use the Auto-populated block on its own.
 
+To give students only the blocks each level needs, see [Reduced toolbox](reduced-toolbox.md).
+
 To give a block's dropdown fewer options in this level, see [Limit a dropdown's options in one level](reference/console-recipes.md#limit-a-dropdowns-options-in-one-level).
 
 ### The default toolbox
