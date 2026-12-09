@@ -1,0 +1,183 @@
+{
+  "about": "Blocks a Sprite Lab 2 level can use beyond the lab's own blocks, and which of them start mode shows. Read by tools that help build levels; people should read the pages linked in 'docs'.",
+  "updated": "2026-12-09",
+  "guide": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/",
+  "docs": {
+    "startMode": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/start-mode/",
+    "createNewBlocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/create-new-blocks/",
+    "promptBlocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/prompt-blocks/",
+    "blocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/reference/blocks/"
+  },
+  "startMode": {
+    "showsLevelToolbox": false,
+    "showsLabBlocks": true,
+    "showsPoolBlocks": false,
+    "sharedBlocksShown": [
+      "gamelab_setBackground",
+      "gamelab_setBackgroundImageAs",
+      "gamelab_setForegroundEffect",
+      "gamelab_setPrompt",
+      "gamelab_setPromptWithChoices",
+      "gamelab_allSpritesWithAnimation",
+      "gamelab_destroy",
+      "gamelab_makeBurst",
+      "gamelab_makeNewSpriteAnon",
+      "gamelab_makeSpritesGrid",
+      "gamelab_moveBackward",
+      "gamelab_moveForward",
+      "gamelab_moveInDirection",
+      "gamelab_setProp",
+      "gamelab_spriteSay",
+      "gamelab_spriteSayTime",
+      "gamelab_location_picker",
+      "gamelab_atTime",
+      "gamelab_checkTouching",
+      "gamelab_everyInterval",
+      "gamelab_spriteClicked",
+      "gamelab_whenPromptAnswered",
+      "gamelab_addBehaviorSimple",
+      "gamelab_hideVariable",
+      "gamelab_showVariable"
+    ],
+    "sharedBlocksSource": "apps/src/p5lab/spritelab/lab2/blockly/toolbox/supportedSharedBlocks.ts (code-dot-org repository)",
+    "workaround": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/start-mode/#use-the-levels-own-toolbox-in-start-mode"
+  },
+  "pools": [
+    {
+      "name": "AIDSC2Blocks",
+      "unit": "AI Discoveries: AI in Your Program",
+      "status": "Pool blocks, tested in Level Builder. Not lab blocks yet.",
+      "addToLevel": "Add AIDSC2Blocks to the level's Block Pools (keep GamelabJr).",
+      "blocks": [
+        {
+          "type": "AIDSC2Blocks_setPersona",
+          "text": "set persona to {PERSONA}",
+          "category": "AI",
+          "command": "setPersona",
+          "inputs": [
+            "PERSONA: text"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "Sets who the AI model acts as. Joined into the system prompt with the other prompt layers."
+        },
+        {
+          "type": "AIDSC2Blocks_addContext",
+          "text": "add context {LABEL} {VALUE}",
+          "category": "AI",
+          "command": "addContext",
+          "inputs": [
+            "LABEL: text",
+            "VALUE: any"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "Adds a labelled fact to the system prompt."
+        },
+        {
+          "type": "AIDSC2Blocks_setOutputFormat",
+          "text": "set output format to {FORMAT}",
+          "category": "AI",
+          "command": "setOutputFormat",
+          "inputs": [
+            "FORMAT: text"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "Says how answers should look, such as one short sentence."
+        },
+        {
+          "type": "AIDSC2Blocks_addConstraint",
+          "text": "add constraint {RULE}",
+          "category": "AI",
+          "command": "addConstraint",
+          "inputs": [
+            "RULE: text"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "Adds a rule the answer must follow."
+        },
+        {
+          "type": "AIDSC2Blocks_turnOnMemory",
+          "text": "turn on memory: keep last {MESSAGES} messages",
+          "category": "AI",
+          "command": "turnOnMemory",
+          "inputs": [
+            "MESSAGES: number"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "From here on, each ask AI also sends the last N questions and answers. 0 turns memory off."
+        },
+        {
+          "type": "AIDSC2Blocks_clearMemory",
+          "text": "clear memory",
+          "category": "AI",
+          "command": "clearMemory",
+          "inputs": [],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-02",
+          "does": "Forgets the saved messages, so the next ask AI starts a fresh chat. Memory stays on."
+        },
+        {
+          "type": "AIDSC2Blocks_sayAiAnswer",
+          "text": "{SPRITE} say AI answer to {PROMPT}",
+          "category": "AI",
+          "command": "sayAiAnswer",
+          "inputs": [
+            "SPRITE: sprite",
+            "PROMPT: text"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "Asks the AI model and shows the answer in the sprite's speech bubble for 8 seconds, in one block."
+        },
+        {
+          "type": "AIDSC2Blocks_spriteSayValue",
+          "text": "{SPRITE} say {SPEECH}",
+          "category": "Sprites",
+          "command": "spriteSayValue",
+          "inputs": [
+            "SPRITE: sprite",
+            "SPEECH: any"
+          ],
+          "returns": null,
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "A say block that takes a variable, such as the AI answer."
+        },
+        {
+          "type": "AIDSC2Blocks_textContains",
+          "text": "{TEXT} contains {PART}",
+          "category": "Text",
+          "command": "textContains",
+          "inputs": [
+            "TEXT: text",
+            "PART: text"
+          ],
+          "returns": "Boolean",
+          "startMode": false,
+          "status": "tested",
+          "tested": "2026-12-01",
+          "does": "True when the text has the part in it. For rule checks next to ask AI with answer choices."
+        }
+      ]
+    }
+  ]
+}

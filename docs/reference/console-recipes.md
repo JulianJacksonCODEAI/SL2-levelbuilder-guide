@@ -142,19 +142,7 @@ Students see only those options, with their usual words ("patrolling left and ri
 
 ## Show the level's own toolbox in start mode
 
-Start mode's toolbox leaves out pool blocks (see [Pool blocks are missing from start mode](../starter-code-and-toolbox.md#pool-blocks-are-missing-from-start-mode)). This swaps in the toolbox the level gives students, so you can drag its pool blocks into the starter code. It changes only the open tab, stays when you change scenes, and a reload puts the default toolbox back. <span class="status tested">Tested</span> 2026-12-09
-
-Open start mode (`/levels/{level ID}/edit_blocks/start_sources`), click the **Code** tab, then run:
-
-```js title="Console"
-{
-  const id = location.pathname.split('/')[2];
-  const props = await (await fetch(`/levels/${id}/level_properties`)).json();
-  Blockly.getMainWorkspace().updateToolbox((props[id] || props).toolboxDefinition);
-}
-```
-
-If the level's toolbox has no **Functions** category, start mode won't have one either until you reload. Build functions first, or reload when you need them.
+Start mode's toolbox leaves out pool blocks. To swap in the toolbox the level gives students, see [Start mode](../start-mode.md#use-the-levels-own-toolbox-in-start-mode). <span class="status tested">Tested</span> 2026-12-09
 
 ## Try settings without saving
 
