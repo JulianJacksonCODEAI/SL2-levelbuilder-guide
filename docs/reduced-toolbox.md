@@ -31,14 +31,23 @@ To give students a variable that's already named, add `variables_get` or `variab
 
 Use the default categories in this order, and leave out the empty ones: Behaviors, Sprites, Events, World, Location, Game Design, AI, Math, Logic, Loops, Text, Colour, Variables, Functions. Which category each block belongs in is on [Blocks](reference/blocks.md), and in [data/blocks.json](data/blocks.json) (`defaultCategories`).
 
-The lab adds blocks when students open the level:
+The lab adds blocks when students open the level. No edit page setting turns this off (tried 2026-12-09: Hide custom blocks, Level mode, Use default sprites, helper libraries):
 
-| If the toolbox has… | The lab adds… | To stop it |
-|---|---|---|
-| A **Sprites** category | **make platform player** and **make platform blocks** at the top of Sprites | Can't be stopped. Tell students to ignore them, or raise the block limit to keep the toolbox flat. |
-| A **Sprites** category | A **Platform** category (20 blocks) and a **Story** category (12 blocks) | Add an empty **Platform** and an empty **Story** category. |
-| A **Game Design** category | **go to scene** | Can't be stopped. |
-| No categories | Nothing | |
+| If the toolbox has a category named exactly… | The lab adds… |
+|---|---|
+| `Sprites` | **make platform player** and **make platform blocks** at the top of it, plus a **Platform** category (20 blocks) and a **Story** category (12 blocks) |
+| `Game Design` | **go to scene** |
+| (no categories) | Nothing |
+
+### Stop the additions: add a space to the name
+
+The lab only looks for the exact names `Sprites` and `Game Design`. Name the category `"Sprites "` or `"Game Design "`, with a space at the end, and the lab adds nothing: no platform blocks, no Platform or Story category, no **go to scene**. Students see the same name. <span class="status tested">Tested</span> 2026-12-09: saved, reloaded and checked in the level view.
+
+```json title="Part of a toolbox_definition"
+{"kind": "category", "name": "Sprites ", "contents": [{"kind": "block", "type": "gamelab_spriteSay"}]}
+```
+
+This is a workaround: it relies on how the lab's code matches names today, so a lab update could undo it. Check the level view after lab updates. If you'd rather not use it, an empty `Platform` and an empty `Story` category stop those two categories, but the two platform blocks and **go to scene** stay.
 
 ## Build and save it
 
@@ -70,9 +79,9 @@ Run this in start mode (`/levels/{level ID}/edit_blocks/start_sources`) for the 
         (cats[cat] = cats[cat] || []).push(block(b));
       }
       const names = Object.keys(cats).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-      const contents = names.map(n => ({kind: 'category', name: n, contents: cats[n]}));
-      if (cats.Sprites) contents.push({kind: 'category', name: 'Platform', contents: []},
-        {kind: 'category', name: 'Story', contents: []});
+      // A space after Sprites and Game Design stops the lab adding blocks.
+      const shown = n => (n === 'Sprites' || n === 'Game Design' ? n + ' ' : n);
+      const contents = names.map(n => ({kind: 'category', name: shown(n), contents: cats[n]}));
       return {kind: 'categoryToolbox', contents};
     };
     ```
@@ -108,7 +117,8 @@ Do the levels in lesson order, adding each level's new blocks to the list from t
 <summary>How it was tested</summary>
 
 - 2026-12-09, on a test level. A toolbox with no categories was saved by script, the level was reloaded, and the student view showed only those blocks; then the old toolbox was saved back. Toolbox mode showed the saved blocks as loose blocks.
-- Toolboxes with categories were tried in memory with [Try settings without saving](reference/console-recipes.md#try-settings-without-saving): with and without Sprites, with empty Platform and Story categories, and with Game Design.
+- Toolboxes with categories were tried in memory with [Try settings without saving](reference/console-recipes.md#try-settings-without-saving): with and without Sprites, with empty Platform and Story categories, with Game Design, and with the edit page settings listed above.
+- A toolbox with a `"Sprites "` category was saved, reloaded and checked in the level view, then the old toolbox was saved back. `"Game Design "` was tried in memory.
 - The additions come from `applyToolboxAdditions` in the lab's code.
 
 </details>

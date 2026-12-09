@@ -331,22 +331,19 @@
     ]
   },
   "toolboxAdditions": {
-    "about": "What the lab adds to a level's toolbox when students open it (applyToolboxAdditions). A toolbox with no categories gets nothing added.",
-    "ifSpritesCategory": [
-      "Adds spritelab2_makePlatformPlayer and spritelab2_makePlatformBlocks to the top of Sprites. Can't be turned off.",
-      "Adds a Platform category (20 blocks) and a Story category (12 blocks). An authored empty Platform or Story category stops each one."
+    "about": "What the lab adds to a level's toolbox when students open it (applyToolboxAdditions). It matches category names exactly. No edit page setting turns it off.",
+    "ifCategoryNamedSprites": [
+      "spritelab2_makePlatformPlayer and spritelab2_makePlatformBlocks at the top of Sprites",
+      "a Platform category (20 blocks) and a Story category (12 blocks), unless empty ones are authored"
     ],
-    "ifGameDesignCategory": [
-      "Adds spritelab2_goToScene to Game Design if it isn't there."
-    ]
+    "ifCategoryNamedGameDesign": [
+      "spritelab2_goToScene"
+    ],
+    "workaround": "Name the category 'Sprites ' or 'Game Design ' (trailing space): the lab adds nothing and students see the same name. Tested 2026-12-09. A lab update could undo it."
   },
   "reducedToolbox": {
     "categoryLimit": 10,
     "about": "Default: a level with more blocks than categoryLimit uses default categories; the author can change the limit. Blocks are cumulative within a lesson, and once a level uses categories, later levels in the lesson do too.",
-    "cantBeRemoved": [
-      "spritelab2_makePlatformPlayer (added to Sprites)",
-      "spritelab2_makePlatformBlocks (added to Sprites)",
-      "spritelab2_goToScene (added to Game Design)"
-    ]
+    "categoryNames": "Use 'Sprites ' and 'Game Design ' with a trailing space; every other category uses its default name."
   }
 }
