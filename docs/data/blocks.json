@@ -339,5 +339,14 @@
     "ifGameDesignCategory": [
       "Adds spritelab2_goToScene to Game Design if it isn't there."
     ]
+  },
+  "reducedToolbox": {
+    "categoryLimit": 10,
+    "about": "Default: a level with more blocks than categoryLimit uses default categories; the author can change the limit. Blocks are cumulative within a lesson, and once a level uses categories, later levels in the lesson do too.",
+    "cantBeRemoved": [
+      "spritelab2_makePlatformPlayer (added to Sprites)",
+      "spritelab2_makePlatformBlocks (added to Sprites)",
+      "spritelab2_goToScene (added to Game Design)"
+    ]
   }
 }
