@@ -7,7 +7,7 @@ A reduced toolbox gives students only the blocks a level needs. Build it after t
 1. **Only what the level needs.** List the blocks students need to drag out on this level. Check the level's steps and its finished example.
 2. **Cumulative across the lesson.** A block a student had on an earlier level of the same lesson stays in every later level's toolbox. Never take a block away within a lesson. A new lesson can start fresh.
 3. **No categories at first.** Show the blocks as one list.
-4. **Categories only when the list gets too long.** When the list no longer fits on the workspace without scrolling, switch that level, and every later level in the lesson, to categories.
+4. **Categories only past a set number of blocks.** The default is **10**: a level with 10 blocks or fewer has no categories, and a level with 11 or more uses them. You can pick another number for your lesson. Once a level uses categories, every later level in the lesson does too.
 5. **Default categories, default places.** Use the lab's own category names, in the lab's order, and put each block in the category where the default toolbox has it. A pool block goes in its own **Category** (for example, `AIDSC2Blocks_textContains` goes in Text). Leave out categories with no blocks.
 
 ## A toolbox with no categories
@@ -35,7 +35,7 @@ The lab adds blocks when students open the level:
 
 | If the toolbox has… | The lab adds… | To stop it |
 |---|---|---|
-| A **Sprites** category | **make platform player** and **make platform blocks** at the top of Sprites | Can't be stopped. Tell students to ignore them, or keep the toolbox flat. |
+| A **Sprites** category | **make platform player** and **make platform blocks** at the top of Sprites | Can't be stopped. Tell students to ignore them, or raise the block limit to keep the toolbox flat. |
 | A **Sprites** category | A **Platform** category (20 blocks) and a **Story** category (12 blocks) | Add an empty **Platform** and an empty **Story** category. |
 | A **Game Design** category | **go to scene** | Can't be stopped. |
 | No categories | Nothing | |
@@ -47,7 +47,7 @@ Run this in start mode (`/levels/{level ID}/edit_blocks/start_sources`) for the 
 1. Set up the helper:
 
     ```js title="Console"
-    window.buildToolbox = async (blocks, useCategories) => {
+    window.buildToolbox = async (blocks, {limit = 10, categories} = {}) => {
       const id = location.pathname.split('/')[2];
       const props = await (await fetch(`/levels/${id}/level_properties`)).json();
       const lp = props[id] || props;
@@ -60,6 +60,7 @@ Run this in start mode (`/levels/{level ID}/edit_blocks/start_sources`) for the 
       }
       home.variables_get = home.variables_set = 'Variables';
       const block = b => (typeof b === 'string' ? {kind: 'block', type: b} : {kind: 'block', ...b});
+      const useCategories = categories ?? blocks.length > limit;
       if (!useCategories) return {kind: 'flyoutToolbox', contents: blocks.map(block)};
       const cats = {};
       for (const b of blocks) {
@@ -76,11 +77,11 @@ Run this in start mode (`/levels/{level ID}/edit_blocks/start_sources`) for the 
     };
     ```
 
-2. Build the toolbox from the level's block list. Use `false` for no categories, `true` for categories. Check the result before saving.
+2. Build the toolbox from the level's block list. With more than 10 blocks it uses categories. To use another limit, pass it, for example `{limit: 12}`. If an earlier level in the lesson already uses categories, pass `{categories: true}`. Check the result before saving.
 
     ```js title="Console"
     window.tb = await buildToolbox(['gamelab_spriteClicked', 'AIDSC2Blocks_sayAiAnswer',
-      {type: 'variables_get', fields: {VAR: {name: 'aiAnswer'}}}], false);
+      {type: 'variables_get', fields: {VAR: {name: 'aiAnswer'}}}]);
     tb
     ```
 
