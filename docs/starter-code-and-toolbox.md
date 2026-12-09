@@ -20,6 +20,16 @@
 !!! warning "Why you need Start Over"
     Once you have opened a level, Sprite Lab 2 loads your saved project instead of the new starter code. Students who already opened the level see their saved project too.
 
+### Pool blocks are missing from start mode
+
+<span class="status tested">Tested</span> 2026-12-09
+
+Start mode doesn't show the level's toolbox. It shows the lab's default toolbox, which lists only built-in blocks. Blocks from a unit's own block pool are left out, even when the level's toolbox has them and students see them. This happens on every level, including one made with **Clone**: the clone keeps its block pools and toolbox, and students get every block, but start mode still doesn't list the pool blocks.
+
+To build starter code with pool blocks, run [Show the level's own toolbox in start mode](reference/console-recipes.md#show-the-levels-own-toolbox-in-start-mode). It loads the level's toolbox into start mode until you reload, so you can drag pool blocks out like any other block. It doesn't change the level.
+
+To check what students get, open the level view (`/levels/{level ID}`), not start mode.
+
 ### Locking blocks <span class="status tested">Tested</span>
 
 Right-click a block and choose **Make Undeletable to Users**, **Make Immovable to Users** or **Make Uneditable to Users**. The change only saves after another edit: drag any block a little, wait about 5 seconds, then click **Save**.

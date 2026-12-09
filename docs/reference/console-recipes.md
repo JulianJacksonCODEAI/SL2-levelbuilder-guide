@@ -140,6 +140,22 @@ Students see only those options, with their usual words ("patrolling left and ri
 !!! note "How it works"
     Old Sprite Lab did this with a `config` attribute in the block XML. Sprite Lab 2 saves each dropdown's value as a small piece of XML, and still reads `config` from it.
 
+## Show the level's own toolbox in start mode
+
+Start mode's toolbox leaves out pool blocks (see [Pool blocks are missing from start mode](../starter-code-and-toolbox.md#pool-blocks-are-missing-from-start-mode)). This swaps in the toolbox the level gives students, so you can drag its pool blocks into the starter code. It changes only the open tab, stays when you change scenes, and a reload puts the default toolbox back. <span class="status tested">Tested</span> 2026-12-09
+
+Open start mode (`/levels/{level ID}/edit_blocks/start_sources`), click the **Code** tab, then run:
+
+```js title="Console"
+{
+  const id = location.pathname.split('/')[2];
+  const props = await (await fetch(`/levels/${id}/level_properties`)).json();
+  Blockly.getMainWorkspace().updateToolbox((props[id] || props).toolboxDefinition);
+}
+```
+
+If the level's toolbox has no **Functions** category, start mode won't have one either until you reload. Build functions first, or reload when you need them.
+
 ## Try settings without saving
 
 Use this to try a checklist, callout or level mode before you save it. It changes the level only in your open tab. A reload puts everything back. <span class="status tested">Tested</span> 2026-12-09
