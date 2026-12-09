@@ -6,7 +6,8 @@
     "startMode": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/start-mode/",
     "createNewBlocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/create-new-blocks/",
     "promptBlocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/prompt-blocks/",
-    "blocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/reference/blocks/"
+    "blocks": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/reference/blocks/",
+    "reducedToolbox": "https://julianjacksoncodeai.github.io/SL2-levelbuilder-guide/reduced-toolbox/"
   },
   "startMode": {
     "showsLevelToolbox": false,
@@ -179,5 +180,170 @@
         }
       ]
     }
-  ]
+  ],
+  "defaultCategories": {
+    "about": "The lab's default toolbox, in order, read from start mode on 2026-12-09. A pool block's default category is its own 'category'. Variables and Functions are auto-populated in the default toolbox; variables_get and variables_set with a named VAR go in Variables.",
+    "categories": [
+      {
+        "name": "Behaviors",
+        "blocks": [
+          "gamelab_addBehaviorSimple",
+          "spritelab2_beginsBehavior",
+          "spritelab2_movingLeft",
+          "spritelab2_movingWithArrowKeys",
+          "spritelab2_patrollingLeftRight"
+        ]
+      },
+      {
+        "name": "Sprites",
+        "blocks": [
+          "gamelab_allSpritesWithAnimation",
+          "gamelab_destroy",
+          "gamelab_makeBurst",
+          "gamelab_makeNewSpriteAnon",
+          "gamelab_makeSpritesGrid",
+          "gamelab_moveBackward",
+          "gamelab_moveForward",
+          "gamelab_moveInDirection",
+          "gamelab_setProp",
+          "gamelab_spriteSay",
+          "gamelab_spriteSayTime",
+          "spritelab2_makePlatformPlayer",
+          "spritelab2_makePlatformBlocks",
+          "spritelab2_makeSpriteAtGrid",
+          "spritelab2_makeSpriteAtPosition",
+          "spritelab2_setAsPlatformPlayer",
+          "spritelab2_setAsPlatformPlayer2",
+          "spritelab2_thePlayer",
+          "spritelab2_thePlayer2"
+        ]
+      },
+      {
+        "name": "Events",
+        "blocks": [
+          "gamelab_atTime",
+          "gamelab_checkTouching",
+          "gamelab_everyInterval",
+          "gamelab_spriteClicked",
+          "gamelab_whenPromptAnswered",
+          "spritelab2_whenPlayer",
+          "spritelab2_touchedSprite",
+          "spritelab2_clickedSprite"
+        ]
+      },
+      {
+        "name": "World",
+        "blocks": [
+          "gamelab_setBackground",
+          "gamelab_setBackgroundImageAs",
+          "gamelab_setForegroundEffect",
+          "gamelab_setPrompt",
+          "gamelab_setPromptWithChoices",
+          "spritelab2_setWeather",
+          "spritelab2_burst",
+          "spritelab2_playSound",
+          "spritelab2_playSoundEffect",
+          "spritelab2_playMusic"
+        ]
+      },
+      {
+        "name": "Location",
+        "blocks": [
+          "gamelab_location_picker"
+        ]
+      },
+      {
+        "name": "Game Design",
+        "blocks": [
+          "spritelab2_goToScene",
+          "spritelab2_restartScene",
+          "spritelab2_showTitle",
+          "spritelab2_setPlatformJumpHeight",
+          "spritelab2_setPlatformGravityDirection",
+          "spritelab2_setCameraZoom"
+        ]
+      },
+      {
+        "name": "AI",
+        "blocks": [
+          "spritelab2_askAI",
+          "spritelab2_askAIWithChoices",
+          "spritelab2_setSystemPrompt"
+        ]
+      },
+      {
+        "name": "Math",
+        "blocks": [
+          "math_number",
+          "math_change",
+          "math_random_int",
+          "math_arithmetic",
+          "math_round",
+          "math_single",
+          "math_modulo",
+          "math_number_property"
+        ]
+      },
+      {
+        "name": "Logic",
+        "blocks": [
+          "controls_if",
+          "logic_compare",
+          "logic_operation",
+          "logic_negate",
+          "logic_boolean"
+        ]
+      },
+      {
+        "name": "Loops",
+        "blocks": [
+          "controls_repeat_ext",
+          "controls_whileUntil",
+          "controls_for",
+          "controls_flow_statements"
+        ]
+      },
+      {
+        "name": "Text",
+        "blocks": [
+          "text_join_simple",
+          "text"
+        ]
+      },
+      {
+        "name": "Colour",
+        "blocks": [
+          "colour_picker",
+          "colour_random"
+        ]
+      },
+      {
+        "name": "Variables",
+        "blocks": [
+          "variables_get",
+          "variables_set"
+        ]
+      },
+      {
+        "name": "Functions",
+        "blocks": []
+      }
+    ]
+  },
+  "toolboxAdditions": {
+    "about": "What the lab adds to a level's toolbox when students open it (applyToolboxAdditions). It matches category names exactly. No edit page setting turns it off.",
+    "ifCategoryNamedSprites": [
+      "spritelab2_makePlatformPlayer and spritelab2_makePlatformBlocks at the top of Sprites",
+      "a Platform category (20 blocks) and a Story category (12 blocks), unless empty ones are authored"
+    ],
+    "ifCategoryNamedGameDesign": [
+      "spritelab2_goToScene"
+    ],
+    "workaround": "Name the category 'Sprites ' or 'Game Design ' (trailing space): the lab adds nothing and students see the same name. Tested 2026-12-09. A lab update could undo it."
+  },
+  "reducedToolbox": {
+    "categoryLimit": 10,
+    "about": "Default: a level with more blocks than categoryLimit uses default categories; the author can change the limit. Blocks are cumulative within a lesson, and once a level uses categories, later levels in the lesson do too.",
+    "categoryNames": "Use 'Sprites ' and 'Game Design ' with a trailing space; every other category uses its default name."
+  }
 }

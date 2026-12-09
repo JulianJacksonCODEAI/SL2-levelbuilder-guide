@@ -15,6 +15,7 @@ nav = [
     { "Level modes" = "level-modes.md" },
     { "Starter code and toolbox" = "starter-code-and-toolbox.md" },
     { "Start mode" = "start-mode.md" },
+    { "Reduced toolbox" = "reduced-toolbox.md" },
     { "Images tab and AI image creator" = "image-generator.md" },
     { "Checklists (objectives)" = "checklists.md" },
     { "Setup tricks" = "setup-tricks.md" },
