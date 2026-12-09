@@ -14,7 +14,7 @@ Start mode **doesn't show the level's toolbox**. It shows the lab's default tool
 
 This is the same on every level, including one made with **Clone**. A clone keeps its block pools and its toolbox, and students get every block in it. Only start mode leaves pool blocks out.
 
-To see the toolbox students get, open the level view (`/levels/{level ID}`), not start mode.
+To build a smaller toolbox for students, see [Reduced toolbox](reduced-toolbox.md). To see the toolbox students get, open the level view (`/levels/{level ID}`), not start mode.
 
 <details class="info" markdown>
 <summary>The 25 GamelabJr blocks start mode shows</summary>
