@@ -140,6 +140,113 @@ Students see only those options, with their usual words ("patrolling left and ri
 !!! note "How it works"
     Old Sprite Lab did this with a `config` attribute in the block XML. Sprite Lab 2 saves each dropdown's value as a small piece of XML, and still reads `config` from it.
 
+## Try settings without saving
+
+Use this to try a checklist, callout or level mode before you save it. It changes the level only in your open tab. A reload puts everything back. <span class="status tested">Tested</span> 2026-12-09
+
+1. Open the level (`/levels/{level ID}`), not the edit page. Open the console.
+2. Run this once to set up the helper:
+
+    ```js title="Console"
+    {
+      const el = [...document.querySelectorAll('*')].find(e =>
+        Object.keys(e).some(k => k.startsWith('__reactFiber')));
+      let f = el[Object.keys(el).find(k => k.startsWith('__reactFiber'))];
+      while (f && !f.memoizedProps?.store?.getState) f = f.return;
+      window.store = f.memoizedProps.store;
+      window.trySettings = extra => {
+        const lab = store.getState().lab;
+        store.dispatch({type: 'lab/onLevelChange', payload: {channel: lab.channel,
+          levelProperties: {...lab.levelProperties, ...extra},
+          initialSources: lab.initialSources}});
+      };
+    }
+    ```
+
+3. Pass the settings in the lab's own spelling: `objectives`, `callouts`, `levelMode`, `pinnedScene`, `starterImages`, `freeplayIntro`. (The edit page spells them `objectives`, `callouts`, `level_mode`, `pinned_scene` and so on.)
+
+    ```js title="Console"
+    trySettings({
+      objectives: {items: [{text: 'Press **Run**.', check: {kind: 'play'}}]},
+      callouts: [{target: 'code-tab', when: {notDone: [0]}}],
+      levelMode: {kind: 'code', extraTabs: ['Images'], startTab: 'Images'}
+    })
+    ```
+
+The level reloads on Scene 1, and unsaved scenes are lost. When it works, put the setting in the edit page and save it there.
+
+## Read a level's settings
+
+Prints everything the lab gets for a level, including the start code and toolbox. Nothing changes. <span class="status tested">Tested</span>
+
+```js title="Console"
+await (await fetch('/levels/{level ID}/level_properties')).json()
+```
+
+## Save starter code or a toolbox by script
+
+Use this when the toolbox editor can't add a block, such as a [pool block](../create-new-blocks.md), or to copy a toolbox from one level to another. Run it on the level's edit page, which has the security token the request needs. <span class="status tested">Tested</span>
+
+```js title="Console"
+{
+  const id = {level ID};
+  const lp = await (await fetch(`/levels/${id}/level_properties`)).json();
+  const token = document.querySelector('meta[name="csrf-token"]').content;
+  const res = await fetch(`/levels/${id}/update_start_code`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': token},
+    body: JSON.stringify({toolbox_definition: lp.toolboxDefinition})
+  });
+  console.log(res.status);
+}
+```
+
+Change the body to `{start_sources: ...}` to save starter code. Read the other level's value first, change it, then send it. Open the level and click **Start Over** to check.
+
+## Copy a toolbox from another level
+
+A cloned level keeps its toolbox (level view → **Extra links** → **Clone**), so cloning one template level per lesson is the easiest way to give every level the same blocks. To copy only the toolbox, read `toolboxDefinition` from the first level with [Read a level's settings](#read-a-levels-settings) and save it on the second with [Save starter code or a toolbox by script](#save-starter-code-or-a-toolbox-by-script). Check the toolbox in the level view, not start mode: start mode shows every block. <span class="status tested">Tested</span>
+
+## Click a sprite in a test
+
+A scripted `.click()` doesn't fire **when sprite clicked**, and a scripted click on **Run** doesn't run the code. Click **Run** by hand, then press and release on the game like a real mouse. Game coordinates go from 0 to 400. <span class="status tested">Tested</span> 2026-12-08
+
+```js title="Console"
+async function clickGame(x, y) {
+  const c = document.querySelector('canvas#defaultCanvas0');
+  const r = c.getBoundingClientRect(), k = r.width / 400;
+  const opts = {bubbles: true, clientX: r.left + x * k, clientY: r.top + y * k};
+  c.dispatchEvent(new MouseEvent('mousemove', opts));
+  c.dispatchEvent(new MouseEvent('mousedown', opts));
+  await new Promise(done => setTimeout(done, 150));
+  c.dispatchEvent(new MouseEvent('mouseup', opts));
+}
+await clickGame(200, 200)
+```
+
+## Read what sprites say
+
+Speech bubbles are also written as text for screen readers. This prints the latest ones. It can lag one bubble behind. <span class="status tested">Tested</span> 2026-12-08
+
+```js title="Console"
+[...document.querySelectorAll('[aria-live=polite]')].map(e => e.innerText)
+```
+
+If the browser tab is hidden, the game stops drawing. Step it one frame with `window.__mostRecentGameLabInstance.p5Wrapper.p5.redraw()`.
+
+## Type in a code box on the edit page
+
+The **New Block** form and **Teacher Only Markdown** use code boxes that ignore pasted text from a script. Set the text through the box's editor. <span class="status tested">Tested</span>
+
+```js title="Console"
+{
+  const view = document.querySelector('.cm-content').cmView.view;
+  view.dispatch({changes: {from: 0, to: view.state.doc.length, insert: 'new text'}});
+}
+```
+
+If the page has more than one code box, pick the right `.cm-content` first.
+
 ## Blockly basics
 
 Blocks save as JSON (XML is the older format). `Blockly.serialization.blocks.save(block)` returns a block's JSON, and `Blockly.serialization.blocks.append(json, workspace)` adds one. Saved attributes include `x`, `y`, `collapsed`, `disabled` and `data`.

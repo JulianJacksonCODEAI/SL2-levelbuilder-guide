@@ -11,8 +11,8 @@ Every row was tested unless it's marked otherwise.
 | **Additional properties (JSON)**: `callouts` | Works. Shows an arrow at a tab, the scene menu or **Finish**. See [Callouts](#callouts). |
 | **Callouts** | Does nothing. Use the `callouts` key instead. |
 | **Authored Hints** | Does nothing. Students see no hint. |
-| **Special Level Types**: **Project Template Level Name** | The level starts from the template level's start code. See [Templates](#templates). <span class="status partial">Tested in part</span> |
-| **Special Level Types**: **Contained Level Names** (predict levels) | Unknown. <span class="status unverified">Not yet tested</span> |
+| **Special Level Types**: **Project Template Level Name** | The level starts from the template level's start code, and every level with the same template shares one student project. See [Templates](#templates). <span class="status tested">Tested</span> |
+| **Special Level Types**: **Contained Level Names** (predict levels) | Does nothing. The question doesn't show and **Run** isn't locked. See [Predict levels](#predict-levels). <span class="status no">Doesn't work</span> |
 | **Bubble Choice & Lesson Extras** | Unknown. <span class="status unverified">Not yet tested</span> |
 | **Example Solutions** | Example solutions and exemplars don't work right now (reported 2026-12-07). Its help text points to old Sprite Lab. See [Example solutions](#example-solutions). <span class="status no">Doesn't work right now</span> |
 | **Level from a project** | No tool. Copy scenes into start mode with the console. See [Level from a project](#level-from-a-project). |
@@ -36,6 +36,8 @@ Add callouts with the `callouts` key in **Additional properties (JSON)**, then c
 
 With a one-item [checklist](../checklists.md), this points at the **Images** tab until the item is done, then at **Finish**.
 
+There's no target for the **+** button, **Generate** or a block, so an Image level can only point at **Finish**. On an Image level the **Finish** arrow is hidden behind the "What did AI do well?" pop-up until the student closes it.
+
 | Key | What it does |
 |---|---|
 | `target` | Where the arrow points: `images-tab`, `world-tab`, `code-tab`, `scene-menu` (the scene button under the workspace), `scene-option` (one scene in the open scene menu) or `continue-button` (**Finish** or **Continue** in the instructions panel). |
@@ -46,10 +48,10 @@ With a one-item [checklist](../checklists.md), this points at the **Images** tab
 
 | `when` condition | The arrow shows while… |
 |---|---|
-| `"done": [0, 2]` | These checklist items are done. Items count from 0. |
+| `"done": [0, 2]` | These checklist items are done. Items count from 0. Use positions, not item ids: ids never match. |
 | `"notDone": [1]` | These checklist items aren't done yet. |
 | `"tabNot": "Images"` | The student isn't on this tab: `World`, `Code`, `Images` or `Play`. |
-| `"sceneNot": "scene-1"` | The student isn't editing this scene. <span class="status unverified">Not yet tested</span> |
+| `"sceneNot": "scene-1"` | The student isn't editing this scene. <span class="status tested">Tested</span> 2026-12-09 |
 
 !!! note "Old callouts don't work"
     The **Callouts** section of the edit page makes pop-up callouts for older labs. They don't show in Sprite Lab 2, and `#triggercallout=` links in the instructions only change the page address.
@@ -62,7 +64,7 @@ The **Authored Hints** section does nothing in Sprite Lab 2. A level with a hint
 
 ## Templates
 
-<span class="status partial">Tested in part</span> 2026-12-03
+<span class="status tested">Tested</span> 2026-12-03 and 2026-12-09
 
 A template level holds starter code that several levels share. On each level that uses it, type the template level's name in **Project Template Level Name** (in **Special Level Types**) and save. The template should be a Sprite Lab 2 level with the same **Level Subtype**. The edit page warns that different subtypes can cause problems.
 
@@ -72,18 +74,27 @@ What students saw:
 - **Start Over** went back to the template's start code.
 - Block locks set in the template, such as undeletable and immovable, stayed.
 - A student who already had work on the level kept it until **Start Over**.
+- Levels with the same template, in one lesson, open the same student project, so work made on one level is there on the next. Tested 2026-12-09 with five levels.
+- Each level keeps its own instructions, checklist and level mode. Only the code and images come from the shared project.
+- Images belong to the project, not a scene, so every level sees every picture the student made.
 
-<span class="status unverified">Not yet tested</span>:
+Because the template's start code replaces each level's own, put **every** scene the lesson needs in the template, and have each level tell students which scene to open, or open it for them with [`pinned_scene`](json-properties.md#pinned_scene).
 
-- Saving the field with a real template level. The test loaded a template's start code into the lab without saving.
-- Whether students' work carries from one level to the next. The edit page says levels with the same template share one student project.
-- Whether the template's toolbox replaces the level's.
+<span class="status unverified">Not yet tested</span>: whether the template's toolbox replaces the level's. Until it's checked, give each level the same toolbox.
 
 ## Predict levels
 
-<span class="status unverified">Not yet tested</span>
+<span class="status no">Doesn't work</span> (tested 2026-12-09)
 
-In older labs, a predict level shows a question in the instructions panel. You make a free response level and put its name in **Contained Level Names**. Testing this needs a saved change and a free response level. Sprite Lab 2's edit page has no predict settings section.
+In older labs, a predict level shows a question in the instructions panel. You make a free response level and put its name in **Contained Level Names**, and **Run** stays locked until the student answers.
+
+In Sprite Lab 2 this does nothing. A free response level saved in **Contained Level Names** reached the level's settings, but students saw the level's own instructions, no question, and **Run** worked.
+
+What works instead:
+
+- Ask the prediction in its own free response level before the code level, or on paper.
+- The lab knows a prediction box (`predict_settings`), drawn under the checklist, with **View student responses** for teachers. But **Run** and the code stay open while the box is empty, and there's no Submit button. The **Additional properties (JSON)** box won't save `predict_settings` ("isn't in this level's editable list"), so it can only be set through the edit page's update request. Ask the Student Learning team before you rely on it.
+- The Preview panel draws the scene's first frame before **Run**. If that frame gives the answer away (a sprite already speaking, say), start the scene empty and make things appear after **when run**.
 
 ## Bubble choice
 
