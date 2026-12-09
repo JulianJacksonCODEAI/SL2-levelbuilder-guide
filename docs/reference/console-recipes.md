@@ -205,6 +205,8 @@ Use this when the toolbox editor can't add a block, such as a [pool block](../cr
 }
 ```
 
+Send the toolbox as an object, as above. A JSON string (`JSON.stringify(tb)` inside the body) saves without an error but the level view then shows "An error occurred" until you save it again as an object. <span class="status tested">Tested</span>
+
 Change the body to `{start_sources: ...}` to save starter code. Read the other level's value first, change it, then send it. Open the level and click **Start Over** to check.
 
 ## Copy a toolbox from another level
